@@ -40,18 +40,18 @@ export function BrandLogo({
         <Image
           src={variantSources.light}
           alt="Codex Universe"
-          width={140}
-          height={40}
+          width={160}
+          height={44}
           priority={priority}
-          className="h-9 w-auto object-contain dark:hidden"
+          className="h-10 w-auto object-contain dark:hidden"
         />
         <Image
           src={variantSources.dark}
           alt="Codex Universe"
-          width={140}
-          height={40}
+          width={160}
+          height={44}
           priority={priority}
-          className="hidden h-9 w-auto object-contain dark:block"
+          className="hidden h-10 w-auto object-contain dark:block"
         />
       </span>
     );
@@ -61,10 +61,10 @@ export function BrandLogo({
     <Image
       src={variantSources[variant]}
       alt="Codex Universe"
-      width={140}
-      height={40}
+      width={160}
+      height={44}
       priority={priority}
-      className={cn("h-9 w-auto object-contain", className)}
+      className={cn("h-10 w-auto object-contain", className)}
     />
   );
 }
