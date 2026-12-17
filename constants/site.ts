@@ -209,30 +209,30 @@ export const SITE_CONFIG: SiteConfig = {
   team: [
     {
       id: "moiz",
-      name: "MOIZ",
+      name: "MOIZ MIRZA",
       role: "Senior Full-Stack Developer & Team Lead",
-      bio: "Moiz leads engineering, product architecture, and team management at Codex Universe — combining senior full-stack development, creative design concepts, and Meta Business & workflow automation to ship scalable digital products.",
+      bio: "Moiz Mirza leads engineering, product architecture, and team management at Codex Universe — combining senior full-stack development, creative design concepts, and Meta Business & workflow automation to ship scalable digital products.",
       photo: "/images/team/member-1.png",
     },
     {
       id: "anas",
-      name: "ANAS",
+      name: "ANAS SHAFIQ",
       role: "Full-Stack, DevOps & SEO Specialist",
-      bio: "Anas bridges modern web engineering with organic growth — specializing in full-stack & WordPress development, technical SEO, DevOps pipelines, and reliable cloud & hosting infrastructure management.",
+      bio: "Anas Shafiq bridges modern web engineering with organic growth — specializing in full-stack & WordPress development, technical SEO, DevOps pipelines, and reliable cloud & hosting infrastructure management.",
       photo: "/images/team/member-2.png",
     },
     {
       id: "taha",
-      name: "TAHA",
+      name: "TAHA KHAN",
       role: "UI/UX & Brand Graphic Designer",
-      bio: "Taha crafts intuitive UI/UX interfaces, Figma design systems, social media post creatives, and cohesive brand graphics that turn complex ideas into memorable visual experiences.",
+      bio: "Taha Khan crafts intuitive UI/UX interfaces, Figma design systems, social media post creatives, and cohesive brand graphics that turn complex ideas into memorable visual experiences.",
       photo: "/images/team/member-3.png",
     },
     {
       id: "huzaifa",
-      name: "HUZAIFA",
+      name: "HUZAIFA ALI",
       role: "QA Engineer, Mobile Frontend & Growth",
-      bio: "Huzaifa guarantees product quality and reliability through structured QA testing while building responsive mobile frontends and driving client marketing and sales growth.",
+      bio: "Huzaifa Ali guarantees product quality and reliability through structured QA testing while building responsive mobile frontends and driving client marketing and sales growth.",
       photo: "/images/team/member-4.png",
     },
     {
