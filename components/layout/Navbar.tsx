@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
@@ -11,29 +12,41 @@ import { SITE_CONFIG } from "@/constants/site";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-brand-black/75 backdrop-blur-xl">
-      <Container className="flex h-20 items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-brand-black/80 backdrop-blur-xl">
+      <Container className="flex h-20 items-center justify-between sm:h-[86px]">
         <Link href="/" aria-label={SITE_CONFIG.name} className="flex items-center">
           <BrandLogo variant="dark" priority />
         </Link>
 
-        {/* Center Floating Pill Nav */}
-        <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1.5 backdrop-blur-md lg:flex">
-          {SITE_CONFIG.navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-4 py-1.5 text-xs font-medium text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
+        {/* Center Floating Pill Nav — proportional 15px typography */}
+        <nav className="hidden items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-2 backdrop-blur-md lg:flex xl:gap-2">
+          {SITE_CONFIG.navLinks.map((item) => {
+            const isActive =
+              item.href !== "/" &&
+              !item.href.startsWith("/#") &&
+              pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-4 py-2 text-sm font-medium tracking-wide transition-colors xl:px-5 xl:text-[15px] ${
+                  isActive
+                    ? "bg-white/12 text-white"
+                    : "text-white/75 hover:bg-white/[0.08] hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:block">
-          <PillButton href="/contact" variant="white" size="sm">
+          <PillButton href="/contact" variant="white" size="md">
             Start a Project
           </PillButton>
         </div>
@@ -64,7 +77,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/[0.06] hover:text-white"
+                  className="rounded-xl px-3.5 py-2.5 text-[15px] font-medium text-white/80 hover:bg-white/[0.06] hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -73,7 +86,7 @@ export function Navbar() {
                 <PillButton
                   href="/contact"
                   variant="white"
-                  size="sm"
+                  size="md"
                   className="w-full justify-between"
                 >
                   Start a Project
