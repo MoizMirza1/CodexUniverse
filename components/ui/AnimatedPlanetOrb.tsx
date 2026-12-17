@@ -21,7 +21,7 @@ export function AnimatedPlanetOrb({
       className={cn(
         "pointer-events-none relative select-none overflow-hidden",
         isHero
-          ? "w-full h-[230px] sm:h-[310px] md:h-[360px] lg:h-[400px] xl:h-[430px]"
+          ? "w-full -mt-14 pt-14 h-[290px] sm:h-[370px] md:h-[420px] lg:h-[460px] xl:h-[490px]"
           : "h-[220px] w-[300px] sm:h-[240px] sm:w-[420px]",
         className
       )}
@@ -40,14 +40,14 @@ export function AnimatedPlanetOrb({
         className={cn(
           "absolute left-1/2 -translate-x-1/2 rounded-full blur-[65px] will-change-transform",
           isHero
-            ? "top-6 h-[360px] w-[96%] max-w-[1680px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.68)_0%,rgba(22,119,255,0.78)_34%,rgba(22,119,255,0)_72%)]"
+            ? "top-16 h-[380px] w-[96%] max-w-[1680px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.58)_0%,rgba(22,119,255,0.68)_30%,rgba(22,119,255,0.18)_52%,transparent_72%)]"
             : "top-6 h-[240px] w-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.6)_0%,rgba(22,119,255,0.75)_40%,rgba(22,119,255,0)_72%)]"
         )}
       />
 
       {/* Thin luminous outer orbital ring hovering just above the planet horizon */}
       {isHero && (
-        <div className="absolute left-1/2 top-7 h-[620px] w-[620px] -translate-x-1/2 rounded-full border border-sky-300/20 sm:top-11 sm:h-[1260px] sm:w-[1260px] lg:top-12 lg:h-[1880px] lg:w-[1880px] xl:h-[2260px] xl:w-[2260px]" />
+        <div className="absolute left-1/2 top-[84px] h-[620px] w-[620px] -translate-x-1/2 rounded-full border border-sky-300/20 sm:top-[100px] sm:h-[1260px] sm:w-[1260px] lg:top-[104px] lg:h-[1880px] lg:w-[1880px] xl:h-[2260px] xl:w-[2260px]" />
       )}
 
       {/* Main wide glowing half-planet sphere */}
@@ -59,7 +59,7 @@ export function AnimatedPlanetOrb({
           "bg-[radial-gradient(ellipse_at_50%_7%,#9ad0ff_0%,#2b8aff_18%,#1677ff_34%,#0a3d9c_60%,#091224_86%,#181815_100%)]",
           "shadow-[0_-22px_95px_rgba(22,119,255,0.78),0_-4px_28px_rgba(186,230,253,0.45),inset_0_10px_40px_rgba(255,255,255,0.6)]",
           isHero
-            ? "top-12 h-[560px] w-[560px] sm:top-16 sm:h-[1200px] sm:w-[1200px] lg:top-[72px] lg:h-[1800px] lg:w-[1800px] xl:h-[2180px] xl:w-[2180px]"
+            ? "top-[104px] h-[560px] w-[560px] sm:top-[120px] sm:h-[1200px] sm:w-[1200px] lg:top-[128px] lg:h-[1800px] lg:w-[1800px] xl:h-[2180px] xl:w-[2180px]"
             : "top-12 h-[340px] w-[340px] sm:h-[440px] sm:w-[440px]"
         )}
       >
@@ -118,7 +118,7 @@ export function AnimatedPlanetOrb({
         <motion.div
           animate={{ rotate: [-14, 14, -14] }}
           transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute left-1/2 top-7 -ml-1.5 h-3 w-3 rounded-full bg-white shadow-[0_0_18px_5px_rgba(22,119,255,0.95)] [transform-origin:50%_310px] sm:top-11 sm:[transform-origin:50%_630px] lg:top-12 lg:[transform-origin:50%_940px] xl:[transform-origin:50%_1130px]"
+          className="absolute left-1/2 top-[84px] -ml-1.5 h-3 w-3 rounded-full bg-white shadow-[0_0_18px_5px_rgba(22,119,255,0.95)] [transform-origin:50%_310px] sm:top-[100px] sm:[transform-origin:50%_630px] lg:top-[104px] lg:[transform-origin:50%_940px] xl:[transform-origin:50%_1130px]"
         />
       )}
 

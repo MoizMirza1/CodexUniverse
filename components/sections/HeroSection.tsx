@@ -69,18 +69,23 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative overflow-hidden bg-brand-black pt-28 sm:pt-36 md:pt-40"
     >
-      {/* Volumetric diagonal Electric Blue light rays with scroll + mouse parallax */}
+      {/* Organic diagonally-dispersing volumetric Electric Blue light beams (no square edges) */}
       <motion.div
         aria-hidden="true"
         style={{ x: beamX, y: beamScrollY }}
-        animate={{ opacity: [0.55, 0.8, 0.55], scale: [1, 1.04, 1] }}
+        animate={{ opacity: [0.55, 0.82, 0.55], scale: [1, 1.05, 1] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-28 -top-32 h-[620px] w-[620px] rotate-[-28deg] bg-[radial-gradient(ellipse_at_center,rgba(22,119,255,0.55)_0%,rgba(22,119,255,0.18)_42%,transparent_72%)] blur-3xl will-change-transform"
+        className="pointer-events-none absolute -right-40 -top-48 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle_at_center,rgba(22,119,255,0.52)_0%,rgba(22,119,255,0.22)_34%,rgba(22,119,255,0.06)_56%,transparent_72%)] blur-[90px] will-change-transform"
       />
       <motion.div
         aria-hidden="true"
         style={{ x: beamX, y: beamMouseY }}
-        className="pointer-events-none absolute -right-10 top-10 h-[500px] w-[320px] rotate-[-35deg] bg-gradient-to-b from-brand-blue/35 via-brand-blue/10 to-transparent blur-2xl will-change-transform"
+        className="pointer-events-none absolute -right-24 -top-24 h-[900px] w-[420px] rotate-[38deg] rounded-full bg-[radial-gradient(ellipse_at_50%_20%,rgba(56,152,255,0.42)_0%,rgba(22,119,255,0.16)_45%,transparent_72%)] blur-[100px] will-change-transform"
+      />
+      <motion.div
+        aria-hidden="true"
+        style={{ x: beamX, y: beamMouseY }}
+        className="pointer-events-none absolute right-[12%] -top-16 h-[780px] w-[280px] rotate-[34deg] rounded-full bg-[radial-gradient(ellipse_at_50%_25%,rgba(120,190,255,0.24)_0%,rgba(22,119,255,0.08)_50%,transparent_75%)] blur-[110px] will-change-transform"
       />
 
       {/* Subtle twinkling cosmic starlight specks */}
