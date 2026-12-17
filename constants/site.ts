@@ -12,7 +12,7 @@ export const BRAND_COLORS = {
  * format WITHOUT '+' or spaces (e.g. "923001234567").
  */
 export const WHATSAPP_CONFIG = {
-  phoneNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923001234567",
+  phoneNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923301270144",
   displayName: "Codex Universe",
   statusText: "Typically replies within minutes",
   welcomeMessage:
