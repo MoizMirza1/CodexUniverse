@@ -8,7 +8,7 @@ import { SITE_CONFIG } from "@/constants/site";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-brand-black pt-32 sm:pt-36 md:pt-40">
+    <section className="relative overflow-hidden bg-brand-black pt-28 sm:pt-36 md:pt-40">
       {/* Volumetric diagonal Electric Blue light rays from top-right */}
       <motion.div
         aria-hidden="true"
@@ -27,7 +27,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl leading-[1.1] tracking-tight text-brand-white sm:text-5xl md:text-6xl xl:text-[72px]"
+            className="text-3xl leading-[1.12] tracking-tight text-brand-white sm:text-5xl md:text-6xl xl:text-[72px]"
           >
             <span className="font-light text-white/90">Building </span>
             <span className="font-bold text-white">Digital Experiences </span>
@@ -50,12 +50,12 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+            className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-3.5"
           >
-            <PillButton href="#why-us" variant="white">
+            <PillButton href="#why-us" variant="white" className="w-full sm:w-auto">
               Discover Who We Are
             </PillButton>
-            <PillButton href="#services" variant="outline-dark">
+            <PillButton href="#services" variant="outline-dark" className="w-full sm:w-auto">
               Explore Our Expertise
             </PillButton>
           </motion.div>

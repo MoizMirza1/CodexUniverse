@@ -69,7 +69,7 @@ export function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <div className="pt-3">
+              <div className="pt-3" onClick={() => setMobileOpen(false)}>
                 <PillButton
                   href="#contact"
                   variant="white"

@@ -14,7 +14,7 @@ export function ServicesSection() {
     <section id="services" className="section-padding bg-brand-black">
       <Container>
         <FadeUp>
-          <h2 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+          <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-outline-dark block">
               BUILDING DIGITAL SOLUTIONS
             </span>
@@ -35,7 +35,7 @@ export function ServicesSection() {
                   key={service.id}
                   onMouseEnter={() => setActiveId(service.id)}
                   onClick={() => setActiveId(service.id)}
-                  className="relative flex min-h-[210px] cursor-pointer flex-col justify-between border-b border-r border-white/[0.08] p-6 transition-colors"
+                  className="relative flex min-h-[168px] cursor-pointer flex-col justify-between border-b border-white/[0.08] p-5 transition-colors sm:min-h-[210px] sm:border-r sm:p-6"
                 >
                   {/* Animated Electric Blue Active Spotlight */}
                   {isActive && (

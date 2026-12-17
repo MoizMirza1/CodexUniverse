@@ -9,7 +9,7 @@ export function ProcessSection() {
   return (
     <section id="process" className="py-10 bg-brand-black">
       <Container size="wide">
-        <div className="relative overflow-hidden rounded-[32px] bg-brand-white px-6 py-14 text-brand-black sm:px-12 sm:py-20 lg:px-16">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-brand-white px-5 py-10 text-brand-black sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           {/* Soft Electric Blue Top-Right Ambient Wash */}
           <div
             aria-hidden="true"
@@ -18,7 +18,7 @@ export function ProcessSection() {
 
           <div className="relative z-10">
             <FadeUp>
-              <h2 className="text-3xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+              <h2 className="text-2xl font-bold uppercase leading-[1.06] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
                 <span className="text-outline-light block">
                   A CLEAR PROCESS.
                 </span>
@@ -42,7 +42,7 @@ export function ProcessSection() {
                   className="grid gap-4 py-8 sm:grid-cols-12 sm:items-start sm:gap-8"
                 >
                   <div className="sm:col-span-3">
-                    <span className="text-5xl font-bold tracking-tight text-brand-black/20 sm:text-6xl">
+                    <span className="text-4xl font-bold tracking-tight text-brand-black/20 sm:text-5xl lg:text-6xl">
                       {step.number}
                     </span>
                   </div>
@@ -61,7 +61,7 @@ export function ProcessSection() {
             {/* Bottom Right CTAs */}
             <FadeUp
               delay={0.15}
-              className="mt-10 flex flex-wrap items-center justify-end gap-3"
+              className="mt-8 flex flex-wrap items-center justify-start gap-3 sm:mt-10 sm:justify-end"
             >
               <PillButton href="#contact" variant="blue">
                 Start a Conversation

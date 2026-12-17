@@ -16,7 +16,7 @@ export function TeamSection() {
     <section id="team" className="section-padding bg-brand-black">
       <Container>
         <FadeUp>
-          <h2 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+          <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-outline-dark">MEET </span>
             <span className="text-brand-white">OUR EXPERTS</span>
           </h2>
@@ -44,7 +44,7 @@ export function TeamSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.35 }}
-                    className={`relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b ${activeMember.accent}`}
+                    className={`relative mx-auto flex aspect-[4/5] w-full max-w-[280px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b lg:max-w-none ${activeMember.accent}`}
                   >
                     <UserRound className="h-24 w-24 text-white/25" />
                     <span className="mt-3 text-3xl font-bold tracking-wider text-white/80">
@@ -85,7 +85,7 @@ export function TeamSection() {
                 </AnimatePresence>
 
                 {/* Member Selector Thumbnails */}
-                <div className="grid grid-cols-5 gap-3">
+                <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3">
                   {SITE_CONFIG.team.map((member, index) => {
                     const isActive = index === selectedIndex;
                     return (

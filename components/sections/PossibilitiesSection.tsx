@@ -38,13 +38,13 @@ export function PossibilitiesSection() {
       <Container>
         {/* Outlined + Bold Heading */}
         <FadeUp>
-          <h2 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+          <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-outline-dark block">TURNING IDEAS INTO</span>
-            <span className="mt-1 block text-brand-white md:ml-36 lg:ml-48">
+            <span className="mt-1 block text-brand-white md:ml-24 lg:ml-40 xl:ml-48">
               DIGITAL POSSIBILITIES
             </span>
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 md:ml-36 lg:ml-48">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 md:ml-24 lg:ml-40 xl:ml-48">
             We bring design, technology, and innovation together to build
             meaningful digital experiences that solve real-world problems and
             help businesses grow.
@@ -55,7 +55,7 @@ export function PossibilitiesSection() {
         <div className="mt-12 space-y-5">
           {/* Row 1: Full-width White Card */}
           <FadeUp delay={0.05}>
-            <div className="relative grid overflow-hidden rounded-3xl bg-brand-white p-7 text-brand-black shadow-2xl sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="relative grid overflow-hidden rounded-3xl bg-brand-white p-6 text-brand-black shadow-2xl sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-8">
               <div className="relative z-10 lg:col-span-5">
                 <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
                   End-to-End Product Development
@@ -94,7 +94,7 @@ export function PossibilitiesSection() {
                 <motion.div
                   whileHover={{ y: -4, rotate: -1 }}
                   transition={{ duration: 0.3 }}
-                  className="relative z-10 w-60 rounded-[28px] border-[5px] border-[#181815] bg-[#141412] p-4 text-white shadow-2xl"
+                  className="relative z-10 w-52 sm:w-60 rounded-[28px] border-[5px] border-[#181815] bg-[#141412] p-4 text-white shadow-2xl"
                 >
                   <div className="mx-auto mb-3 h-1 w-12 rounded-full bg-white/20" />
                   <p className="text-[11px] text-white/55">Good Morning,</p>
@@ -118,7 +118,7 @@ export function PossibilitiesSection() {
                 <motion.div
                   animate={{ y: [0, 7, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative z-20 -ml-6 mt-24 flex items-center gap-2 rounded-xl border border-black/10 bg-white px-3.5 py-2 shadow-lg"
+                  className="absolute right-1 bottom-2 z-20 flex items-center gap-2 rounded-xl border border-black/10 bg-white px-3 py-2 shadow-lg sm:static sm:-ml-6 sm:mt-24 sm:px-3.5"
                 >
                   <CheckCircle2 className="h-4 w-4 text-brand-blue" />
                   <div>

@@ -23,7 +23,7 @@ export function WhyUsSection() {
 
       <Container className="relative z-10">
         <FadeUp className="text-center">
-          <h2 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+          <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-outline-dark">WHY </span>
             <span className="text-brand-white">CODEXUNIVERSE</span>
           </h2>

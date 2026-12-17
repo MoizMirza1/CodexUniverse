@@ -25,7 +25,7 @@ export function ProjectsSection() {
 
       <Container className="relative z-10">
         <FadeUp>
-          <h2 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+          <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-outline-dark">OUR </span>
             <span className="text-brand-white">PROJECTS</span>
           </h2>
@@ -112,7 +112,7 @@ export function ProjectsSection() {
                     </span>
                   </div>
                   <div className="mt-8 flex flex-col justify-end">
-                    <span className="text-4xl font-bold tracking-tight text-white/15 sm:text-6xl">
+                    <span className="text-3xl font-bold tracking-tight text-white/15 sm:text-5xl lg:text-6xl">
                       {activeProject.title}
                     </span>
                     <h3 className="-mt-4 text-2xl font-bold text-white sm:text-3xl">
