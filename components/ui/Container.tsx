@@ -6,9 +6,9 @@ interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const sizeClasses: Record<NonNullable<ContainerProps["size"]>, string> = {
-  narrow: "max-w-6xl",
-  default: "max-w-none",
-  wide: "max-w-none",
+  narrow: "max-w-5xl",
+  default: "max-w-[1440px]",
+  wide: "max-w-[1536px]",
   full: "max-w-none",
 };
 
@@ -21,7 +21,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-14",
+        "mx-auto w-full px-5 sm:px-8 lg:px-12",
         sizeClasses[size],
         className
       )}
