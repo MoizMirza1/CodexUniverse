@@ -11,6 +11,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
 import { AnimatedPlanetOrb } from "@/components/ui/AnimatedPlanetOrb";
+import { HeroParticleField } from "@/components/ui/HeroParticleField";
 import { SITE_CONFIG } from "@/constants/site";
 
 const cosmicStars = [
@@ -69,6 +70,9 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative overflow-hidden bg-brand-black pt-28 sm:pt-36 md:pt-40"
     >
+      {/* Antigravity-style Interactive Mouse Particle Field (Banner only) */}
+      <HeroParticleField />
+
       {/* Volumetric diagonal Electric Blue light rays with scroll + mouse parallax */}
       <motion.div
         aria-hidden="true"
