@@ -101,7 +101,7 @@ export function TeamSection() {
                     src={leftMember.photo}
                     alt={leftMember.name}
                     fill
-                    unoptimized
+                    sizes="220px"
                     draggable={false}
                     className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -135,7 +135,7 @@ export function TeamSection() {
                         src={activeMember.photo}
                         alt={activeMember.name}
                         fill
-                        unoptimized
+                        sizes="(max-width: 1024px) 360px, 34vw"
                         draggable={false}
                         className="pointer-events-none object-cover select-none"
                       />
@@ -224,7 +224,7 @@ export function TeamSection() {
                           src={member.photo}
                           alt={member.name}
                           fill
-                          unoptimized
+                          sizes="220px"
                           draggable={false}
                           className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-105"
                         />
@@ -267,7 +267,7 @@ export function TeamSection() {
                           src={member.photo}
                           alt={member.name}
                           fill
-                          unoptimized
+                          sizes="160px"
                           draggable={false}
                           className="pointer-events-none object-cover"
                         />

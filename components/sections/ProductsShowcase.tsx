@@ -188,7 +188,7 @@ export function ProductsShowcase() {
                 alt="CodexFlow AI Dashboard Preview"
                 width={900}
                 height={520}
-                unoptimized
+                sizes="(max-width: 1024px) 100vw, 48vw"
                 className="h-auto w-full rounded-xl object-contain"
               />
             </div>
@@ -258,7 +258,7 @@ export function ProductsShowcase() {
                     src={product.image}
                     alt={product.name}
                     fill
-                    unoptimized
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#151513]" />

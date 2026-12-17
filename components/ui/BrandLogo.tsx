@@ -28,8 +28,8 @@ export function BrandLogo({
         alt="Codex Universe Icon"
         width={48}
         height={48}
+        sizes="48px"
         priority={priority}
-        unoptimized
         className={cn(
           "h-10 w-10 sm:h-12 sm:w-12 rounded-lg object-cover",
           className

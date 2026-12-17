@@ -1,12 +1,32 @@
+import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { PossibilitiesSection } from "@/components/sections/PossibilitiesSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
-import { WhyUsSection } from "@/components/sections/WhyUsSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { TeamSection } from "@/components/sections/TeamSection";
-import { FaqSection } from "@/components/sections/FaqSection";
-import { CtaSection } from "@/components/sections/CtaSection";
+
+const PossibilitiesSection = dynamic(() =>
+  import("@/components/sections/PossibilitiesSection").then(
+    (m) => m.PossibilitiesSection
+  )
+);
+const ServicesSection = dynamic(() =>
+  import("@/components/sections/ServicesSection").then((m) => m.ServicesSection)
+);
+const ProcessSection = dynamic(() =>
+  import("@/components/sections/ProcessSection").then((m) => m.ProcessSection)
+);
+const WhyUsSection = dynamic(() =>
+  import("@/components/sections/WhyUsSection").then((m) => m.WhyUsSection)
+);
+const ProjectsSection = dynamic(() =>
+  import("@/components/sections/ProjectsSection").then((m) => m.ProjectsSection)
+);
+const TeamSection = dynamic(() =>
+  import("@/components/sections/TeamSection").then((m) => m.TeamSection)
+);
+const FaqSection = dynamic(() =>
+  import("@/components/sections/FaqSection").then((m) => m.FaqSection)
+);
+const CtaSection = dynamic(() =>
+  import("@/components/sections/CtaSection").then((m) => m.CtaSection)
+);
 
 export default function HomePage() {
   return (

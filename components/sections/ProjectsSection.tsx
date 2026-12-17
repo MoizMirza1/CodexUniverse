@@ -132,7 +132,7 @@ export function ProjectsSection() {
                   src={activeProject.image}
                   alt={activeProject.title}
                   fill
-                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 57vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-black/20 to-brand-black/95" />
@@ -169,7 +169,7 @@ export function ProjectsSection() {
                   src={activeProject.secondaryImage}
                   alt={`${activeProject.title} secondary showcase`}
                   fill
-                  unoptimized
+                  sizes="(max-width: 1024px) 1vw, 42vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-brand-black/85" />
@@ -189,7 +189,7 @@ export function ProjectsSection() {
                   src={activeProject.tertiaryImage}
                   alt={`${activeProject.title} third preview`}
                   fill
-                  unoptimized
+                  sizes="(max-width: 1024px) 1vw, 30vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-black/20 to-brand-black/90" />

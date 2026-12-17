@@ -47,7 +47,7 @@ export function WhatsAppChatWidget() {
                     alt="Codex Universe"
                     width={40}
                     height={40}
-                    unoptimized
+                    sizes="40px"
                     className="h-full w-full object-cover"
                   />
                   <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-brand-blue bg-emerald-400" />

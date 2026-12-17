@@ -126,7 +126,7 @@ export function PossibilitiesSection() {
                     alt="End-to-End Product Development Mobile & Analytics Preview"
                     width={1200}
                     height={720}
-                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 58vw"
                     className="h-auto w-full object-contain object-bottom"
                   />
                 </motion.div>
@@ -214,7 +214,7 @@ export function PossibilitiesSection() {
                       alt="Designer avatar"
                       width={80}
                       height={80}
-                      unoptimized
+                      sizes="80px"
                       className="h-full w-full object-cover"
                     />
                   </motion.div>
@@ -233,7 +233,7 @@ export function PossibilitiesSection() {
                       alt="Product designer avatar"
                       width={80}
                       height={80}
-                      unoptimized
+                      sizes="80px"
                       className="h-full w-full object-cover"
                     />
                   </motion.div>
@@ -279,7 +279,7 @@ export function PossibilitiesSection() {
                           alt={item.alt}
                           width={32}
                           height={32}
-                          unoptimized
+                          sizes="32px"
                           className="h-6 w-6 object-contain sm:h-7 sm:w-7"
                         />
                       </motion.div>
@@ -307,7 +307,7 @@ export function PossibilitiesSection() {
                         alt="Alena Rossie"
                         width={42}
                         height={42}
-                        unoptimized
+                        sizes="42px"
                         className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-cover sm:h-10 sm:w-10"
                       />
                       <div className="min-w-0">
@@ -371,7 +371,7 @@ export function PossibilitiesSection() {
                           alt={`Tech ${i + 1}`}
                           width={38}
                           height={38}
-                          unoptimized
+                          sizes="38px"
                           className="h-8 w-8 object-contain sm:h-9 sm:w-9"
                         />
                       </div>
@@ -404,7 +404,7 @@ export function PossibilitiesSection() {
                           alt={`Inner tech ${i + 1}`}
                           width={34}
                           height={34}
-                          unoptimized
+                          sizes="34px"
                           className="h-7 w-7 object-contain sm:h-8 sm:w-8"
                         />
                       </div>
@@ -440,7 +440,7 @@ export function PossibilitiesSection() {
                           alt={`Integration ${idx + 1}`}
                           width={26}
                           height={26}
-                          unoptimized
+                          sizes="26px"
                           className="h-5 w-5 object-contain sm:h-6 sm:w-6"
                         />
                       </div>
