@@ -40,7 +40,7 @@ export function PossibilitiesSection() {
     damping: 24,
     mass: 0.25,
   });
-  const mockupY = useTransform(smoothProgress, [0, 1], [24, -24]);
+  const mockupY = useTransform(smoothProgress, [0, 1], [14, -14]);
 
   return (
     <section
@@ -65,38 +65,40 @@ export function PossibilitiesSection() {
 
         {/* Bento Grid */}
         <div className="mt-12 space-y-5">
-          {/* Row 1: Full-width White Card with Parallax Product Mockup */}
+          {/* Row 1: Full-width White Card matched 1-to-1 to Figma */}
           <FadeUp delay={0.05}>
             <div
               ref={whiteCardRef}
-              className="relative grid overflow-hidden rounded-3xl bg-brand-white p-6 text-brand-black shadow-2xl sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-8"
+              className="relative grid overflow-hidden rounded-3xl bg-brand-white text-brand-black shadow-2xl lg:min-h-[420px] lg:grid-cols-12 xl:min-h-[460px]"
             >
-              <div className="relative z-10 lg:col-span-5">
-                <h3 className="text-xl font-bold tracking-tight sm:text-2xl lg:text-3xl">
+              {/* Bottom-left aligned copy */}
+              <div className="relative z-10 flex flex-col justify-end p-6 sm:p-10 lg:col-span-5 lg:p-12">
+                <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
                   End-to-End Product Development
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-brand-black/65">
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-brand-black/65 sm:text-[15px]">
                   From the first concept to the final launch, we design and
                   develop web applications, mobile apps, and digital products
                   built around real business needs.
                 </p>
               </div>
 
-              <div className="relative mt-6 flex items-center justify-center lg:col-span-7 lg:mt-0">
-                <div className="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 rounded-full bg-brand-blue/20 blur-3xl" />
+              {/* Large bottom-bleeding phone mockup */}
+              <div className="relative flex items-end justify-end overflow-hidden px-4 pt-2 sm:px-8 lg:col-span-7 lg:px-0 lg:pt-6">
+                <div className="pointer-events-none absolute -right-10 -bottom-10 h-72 w-72 rounded-full bg-brand-blue/15 blur-3xl" />
                 <motion.div
                   style={{ y: mockupY }}
-                  whileHover={{ scale: 1.02 }}
+                  whileHover={{ scale: 1.015 }}
                   transition={{ duration: 0.35 }}
-                  className="relative z-10 w-full max-w-[560px] will-change-transform"
+                  className="relative z-10 -mb-14 w-full max-w-[680px] will-change-transform sm:-mb-24 lg:-mb-32 lg:-mr-6 lg:max-w-[780px] xl:-mb-40 xl:max-w-[840px]"
                 >
                   <Image
                     src="/images/bento/product-dev-mockup.png"
                     alt="End-to-End Product Development Mobile & Analytics Preview"
-                    width={960}
-                    height={560}
+                    width={1200}
+                    height={720}
                     unoptimized
-                    className="h-auto w-full rounded-2xl object-contain"
+                    className="h-auto w-full object-contain object-bottom"
                   />
                 </motion.div>
               </div>
