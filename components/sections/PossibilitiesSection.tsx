@@ -1,8 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
 import { FadeUp } from "@/components/ui/MotionPrimitives";
@@ -12,6 +18,60 @@ const automationIcons = [
   { src: "/images/bento/icon-slack.png", alt: "Slack" },
   { src: "/images/bento/icon-hubspot.png", alt: "HubSpot" },
   { src: "/images/bento/icon-gmail.png", alt: "Gmail" },
+];
+
+const crmCards = [
+  {
+    id: "crm-1",
+    name: "Alena Rossie",
+    message: "I need a CRM integration to sync leads...",
+    avatar: "/images/bento/avatar-alena.png",
+  },
+  {
+    id: "crm-2",
+    name: "Sarah Jenkins",
+    message: "Can we automate WhatsApp follow-ups?",
+    avatar: "/images/bento/avatar-1.png",
+  },
+  {
+    id: "crm-3",
+    name: "David Park",
+    message: "HubSpot + Slack AI workflow is live!",
+    avatar: "/images/bento/avatar-2.png",
+  },
+];
+
+const integrationCards = [
+  {
+    id: "int-1",
+    title: "New integration",
+    subtitle: "Connect your business tools seamlessly.",
+    icons: [
+      "/images/bento/tech-4.png",
+      "/images/bento/tech-1.png",
+      "/images/bento/tech-2.png",
+    ],
+  },
+  {
+    id: "int-2",
+    title: "AI Pipeline Live",
+    subtitle: "Automate lead scoring & instant replies.",
+    icons: [
+      "/images/bento/icon-slack.png",
+      "/images/bento/icon-hubspot.png",
+      "/images/bento/icon-gmail.png",
+    ],
+  },
+  {
+    id: "int-3",
+    title: "Cloud Sync Ready",
+    subtitle: "Zero-downtime CI/CD & scalable APIs.",
+    icons: [
+      "/images/bento/tech-2.png",
+      "/images/bento/tech-3.png",
+      "/images/bento/tech-5.png",
+    ],
+  },
 ];
 
 const outerRingIcons = [
@@ -72,6 +132,36 @@ export function PossibilitiesSection() {
     mass: 0.25,
   });
   const mockupY = useTransform(smoothProgress, [0, 1], [14, -14]);
+
+  // Interactive stacked swipe decks (CRM + New Integration)
+  const [crmIndex, setCrmIndex] = useState(0);
+  const [crmPaused, setCrmPaused] = useState(false);
+  const crmTouchX = useRef<number | null>(null);
+
+  const [intIndex, setIntIndex] = useState(0);
+  const [intPaused, setIntPaused] = useState(false);
+  const intTouchX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (crmPaused) return;
+    const id = setInterval(
+      () => setCrmIndex((prev) => (prev + 1) % crmCards.length),
+      3800
+    );
+    return () => clearInterval(id);
+  }, [crmPaused]);
+
+  useEffect(() => {
+    if (intPaused) return;
+    const id = setInterval(
+      () => setIntIndex((prev) => (prev + 1) % integrationCards.length),
+      4200
+    );
+    return () => clearInterval(id);
+  }, [intPaused]);
+
+  const activeCrm = crmCards[crmIndex];
+  const activeIntegration = integrationCards[intIndex];
 
   return (
     <section
@@ -286,40 +376,66 @@ export function PossibilitiesSection() {
                     ))}
                   </div>
 
-                  {/* Tilted 3-Layer Stacked Notification Card (clean on 320px, tilted right on sm+) */}
-                  <motion.div
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
+                  {/* Interactive Swipeable 3-Layer Stacked CRM Notification Deck */}
+                  <div
+                    onMouseEnter={() => setCrmPaused(true)}
+                    onMouseLeave={() => setCrmPaused(false)}
+                    onClick={() =>
+                      setCrmIndex((prev) => (prev + 1) % crmCards.length)
+                    }
+                    onTouchStart={(e) => {
+                      crmTouchX.current = e.touches[0]?.clientX ?? null;
                     }}
-                    className="relative w-full shrink-0 will-change-transform sm:-mr-16 sm:ml-auto sm:w-[300px] sm:-rotate-[6deg]"
+                    onTouchEnd={(e) => {
+                      const startX = crmTouchX.current;
+                      const endX = e.changedTouches[0]?.clientX;
+                      crmTouchX.current = null;
+                      if (startX == null || endX == null) return;
+                      const dx = endX - startX;
+                      if (Math.abs(dx) > 32) {
+                        setCrmIndex((prev) =>
+                          dx < 0
+                            ? (prev + 1) % crmCards.length
+                            : (prev - 1 + crmCards.length) % crmCards.length
+                        );
+                      }
+                    }}
+                    title="Click or swipe to switch"
+                    className="relative w-full shrink-0 cursor-pointer select-none touch-pan-y sm:-mr-16 sm:ml-auto sm:w-[300px] sm:-rotate-[6deg]"
                   >
                     {/* Back layer 2 */}
-                    <div className="absolute -top-3.5 left-4 right-0 h-16 rounded-2xl border border-white/[0.06] bg-[#21211e]/70" />
+                    <div className="pointer-events-none absolute -top-3.5 left-4 right-0 h-16 rounded-2xl border border-white/[0.06] bg-[#21211e]/70" />
                     {/* Back layer 1 */}
-                    <div className="absolute -top-1.5 left-2 right-0 h-16 rounded-2xl border border-white/[0.08] bg-[#262623]/85" />
+                    <div className="pointer-events-none absolute -top-1.5 left-2 right-0 h-16 rounded-2xl border border-white/[0.08] bg-[#262623]/85" />
                     {/* Front Active Notification Card */}
-                    <div className="relative flex items-center gap-3 rounded-2xl border border-white/15 bg-[#2d2d29]/95 px-3.5 py-3.5 shadow-2xl backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-4">
-                      <Image
-                        src="/images/bento/avatar-alena.png"
-                        alt="Alena Rossie"
-                        width={42}
-                        height={42}
-                        sizes="42px"
-                        className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-cover sm:h-10 sm:w-10"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium text-white/65">
-                          Alena Rossie
-                        </p>
-                        <p className="truncate text-xs font-semibold text-white sm:text-sm">
-                          I need a CRM integration to sync leads...
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeCrm.id}
+                        initial={{ opacity: 0, y: -10, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: -36, scale: 0.94 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative flex items-center gap-3 rounded-2xl border border-white/15 bg-[#2d2d29]/95 px-3.5 py-3.5 shadow-2xl backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-4"
+                      >
+                        <Image
+                          src={activeCrm.avatar}
+                          alt={activeCrm.name}
+                          width={42}
+                          height={42}
+                          sizes="42px"
+                          className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-cover sm:h-10 sm:w-10"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-xs font-medium text-white/65">
+                            {activeCrm.name}
+                          </p>
+                          <p className="truncate text-xs font-semibold text-white sm:text-sm">
+                            {activeCrm.message}
+                          </p>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
                 </div>
 
                 {/* Bottom Copy */}
@@ -415,46 +531,75 @@ export function PossibilitiesSection() {
 
               {/* Right: Tilted "New integration" Floating Pill + Copy */}
               <div className="relative z-10 flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:py-10 lg:pl-4 lg:pr-12">
-                {/* Tilted New Integration Banner */}
-                <motion.div
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{
-                    duration: 4.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
+                {/* Interactive Swipeable Stacked "New integration" Deck */}
+                <div
+                  onMouseEnter={() => setIntPaused(true)}
+                  onMouseLeave={() => setIntPaused(false)}
+                  onClick={() =>
+                    setIntIndex((prev) => (prev + 1) % integrationCards.length)
+                  }
+                  onTouchStart={(e) => {
+                    intTouchX.current = e.touches[0]?.clientX ?? null;
                   }}
-                  className="mb-8 flex max-w-full flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-[#2a2a27]/90 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:ml-auto sm:flex-nowrap sm:gap-3.5 sm:-mr-14 sm:-rotate-[5deg] sm:px-5 sm:py-4"
+                  onTouchEnd={(e) => {
+                    const startX = intTouchX.current;
+                    const endX = e.changedTouches[0]?.clientX;
+                    intTouchX.current = null;
+                    if (startX == null || endX == null) return;
+                    const dx = endX - startX;
+                    if (Math.abs(dx) > 32) {
+                      setIntIndex((prev) =>
+                        dx < 0
+                          ? (prev + 1) % integrationCards.length
+                          : (prev - 1 + integrationCards.length) %
+                            integrationCards.length
+                      );
+                    }
+                  }}
+                  title="Click or swipe to switch"
+                  className="relative mb-8 max-w-full cursor-pointer select-none touch-pan-y sm:ml-auto sm:-mr-14 sm:-rotate-[5deg]"
                 >
-                  <div className="flex shrink-0 items-center gap-2">
-                    {[
-                      "/images/bento/tech-4.png",
-                      "/images/bento/tech-1.png",
-                      "/images/bento/tech-2.png",
-                    ].map((src, idx) => (
-                      <div
-                        key={src}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm sm:h-11 sm:w-11 sm:p-2"
-                      >
-                        <Image
-                          src={src}
-                          alt={`Integration ${idx + 1}`}
-                          width={26}
-                          height={26}
-                          sizes="26px"
-                          className="h-5 w-5 object-contain sm:h-6 sm:w-6"
-                        />
+                  {/* Subtle stacked back layers */}
+                  <div className="pointer-events-none absolute -top-3 left-4 right-2 h-16 rounded-2xl border border-white/[0.06] bg-[#22221f]/70" />
+                  <div className="pointer-events-none absolute -top-1.5 left-2 right-1 h-16 rounded-2xl border border-white/[0.08] bg-[#262623]/85" />
+
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeIntegration.id}
+                      initial={{ opacity: 0, y: -10, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, x: -36, scale: 0.94 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-[#2a2a27]/95 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:flex-nowrap sm:gap-3.5 sm:px-5 sm:py-4"
+                    >
+                      <div className="flex shrink-0 items-center gap-2">
+                        {activeIntegration.icons.map((src, idx) => (
+                          <div
+                            key={`${activeIntegration.id}-${idx}`}
+                            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm sm:h-11 sm:w-11 sm:p-2"
+                          >
+                            <Image
+                              src={src}
+                              alt={`Integration ${idx + 1}`}
+                              width={26}
+                              height={26}
+                              sizes="26px"
+                              className="h-5 w-5 object-contain sm:h-6 sm:w-6"
+                            />
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-white">
-                      New integration
-                    </p>
-                    <p className="text-xs text-white/70">
-                      Connect your business tools seamlessly.
-                    </p>
-                  </div>
-                </motion.div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-white">
+                          {activeIntegration.title}
+                        </p>
+                        <p className="text-xs text-white/70">
+                          {activeIntegration.subtitle}
+                        </p>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
 
                 <div className="mt-auto">
                   <h3 className="text-xl font-bold text-white sm:text-2xl">
