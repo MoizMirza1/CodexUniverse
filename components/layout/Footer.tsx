@@ -72,7 +72,7 @@ export function Footer() {
               {SITE_CONFIG.services.slice(0, 5).map((service) => (
                 <li key={service.id}>
                   <Link
-                    href="/#services"
+                    href="/services"
                     className="text-sm text-white/70 transition-colors hover:text-white"
                   >
                     {service.title}
@@ -129,12 +129,18 @@ export function Footer() {
         {/* Bottom Copyright Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row">
           <p>&copy; 2026 {SITE_CONFIG.name}. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/privacy-policy" className="hover:text-white">
               Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-white">
               Terms
+            </Link>
+            <Link href="/cookie-policy" className="hover:text-white">
+              Cookie Policy
+            </Link>
+            <Link href="/refund-policy" className="hover:text-white">
+              Refund Policy
             </Link>
           </div>
         </div>

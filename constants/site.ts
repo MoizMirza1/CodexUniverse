@@ -49,11 +49,11 @@ export const SITE_CONFIG: SiteConfig = {
   description:
     "We design, develop, and deliver innovative digital solutions — from AI-powered applications to seamless web experiences — helping businesses turn ideas into reality.",
   navLinks: [
-    { label: "Services", href: "/#services" },
+    { label: "Services", href: "/services" },
     { label: "Products", href: "/#possibilities" },
-    { label: "Case Studies", href: "/#projects" },
-    { label: "About", href: "/#why-us" },
-    { label: "Career", href: "/#team" },
+    { label: "Case Studies", href: "/projects" },
+    { label: "About", href: "/about" },
+    { label: "Career", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
   services: [
