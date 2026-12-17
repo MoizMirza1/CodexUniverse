@@ -1,62 +1,75 @@
-import { ArrowRight, Code2, Layers, Smartphone } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-import { SITE_CONFIG } from "@/constants/site";
+"use client";
 
-const serviceIcons = [Code2, Smartphone, Layers];
+import { motion } from "framer-motion";
+import { Container } from "@/components/ui/Container";
+import { PillButton } from "@/components/ui/PillButton";
+import { AnimatedPlanetOrb } from "@/components/ui/AnimatedPlanetOrb";
+import { SITE_CONFIG } from "@/constants/site";
 
 export function HeroSection() {
   return (
-    <section className="section-padding">
-      <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-border bg-muted px-3.5 py-1 text-xs font-medium text-muted-foreground">
-            {SITE_CONFIG.tagline}
-          </span>
+    <section className="relative overflow-hidden bg-brand-black pt-32 sm:pt-36 md:pt-40">
+      {/* Volumetric diagonal Electric Blue light rays from top-right */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.55, 0.8, 0.55], scale: [1, 1.04, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -right-28 -top-32 h-[620px] w-[620px] rotate-[-28deg] bg-[radial-gradient(ellipse_at_center,rgba(22,119,255,0.55)_0%,rgba(22,119,255,0.18)_42%,transparent_72%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 top-10 h-[500px] w-[320px] rotate-[-35deg] bg-gradient-to-b from-brand-blue/35 via-brand-blue/10 to-transparent blur-2xl"
+      />
 
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
-            Building Digital Products That Scale With Your Vision
-          </h1>
+      <Container className="relative z-10">
+        <div className="mx-auto max-w-4xl text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl leading-[1.12] tracking-tight text-brand-white sm:text-5xl md:text-6xl lg:text-[64px] text-balance"
+          >
+            <span className="font-light text-white/90">Building </span>
+            <span className="font-bold text-white">Digital Experiences </span>
+            <span className="font-light text-white/90">That</span>
+            <br className="hidden sm:block" />{" "}
+            <span className="font-light text-white/90">Move </span>
+            <span className="font-bold text-white">Businesses Forward.</span>
+          </motion.h1>
 
-          <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/65 sm:text-base"
+          >
             {SITE_CONFIG.description}
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button size="lg">
-              Explore Our Work
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="lg">
-              Book a Call
-            </Button>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+          >
+            <PillButton href="#why-us" variant="white">
+              Discover Who We Are
+            </PillButton>
+            <PillButton href="#services" variant="outline-dark">
+              Explore Our Expertise
+            </PillButton>
+          </motion.div>
         </div>
 
-        <div
-          id="services"
-          className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        {/* Animated Half-Earth / Planet Orb */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 sm:mt-10"
         >
-          {SITE_CONFIG.services.map((service, index) => {
-            const Icon = serviceIcons[index % serviceIcons.length];
-            return (
-              <div
-                key={service.id}
-                className="rounded-2xl border border-border bg-background p-6 transition-colors hover:bg-muted/40"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h2 className="mt-4 text-lg font-semibold text-foreground">
-                  {service.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {service.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+          <AnimatedPlanetOrb variant="hero" />
+        </motion.div>
       </Container>
     </section>
   );

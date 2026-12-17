@@ -1,0 +1,76 @@
+"use client";
+
+import { Container } from "@/components/ui/Container";
+import { PillButton } from "@/components/ui/PillButton";
+import { FadeUp } from "@/components/ui/MotionPrimitives";
+import { SITE_CONFIG } from "@/constants/site";
+
+export function WhyUsSection() {
+  return (
+    <section
+      id="why-us"
+      className="section-padding relative overflow-hidden bg-brand-black"
+    >
+      {/* Subtle curved Electric Blue arc behind the pillars */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-20 h-[460px] w-[620px] rounded-full border-[38px] border-brand-blue/20 blur-[1px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-24 h-72 w-72 rounded-full bg-brand-blue/15 blur-[90px]"
+      />
+
+      <Container className="relative z-10">
+        <FadeUp className="text-center">
+          <h2 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+            <span className="text-outline-dark">WHY </span>
+            <span className="text-brand-white">CODEXUNIVERSE</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
+            <span className="font-semibold text-white">
+              Technology built around your vision.
+            </span>{" "}
+            Digital solutions designed to move your{" "}
+            <span className="font-semibold text-white">business forward.</span>
+          </p>
+        </FadeUp>
+
+        <div className="mt-14 grid items-center gap-10 lg:grid-cols-12">
+          {/* Left Copy + CTA */}
+          <FadeUp delay={0.08} className="lg:col-span-5">
+            <p className="max-w-md text-sm leading-relaxed text-white/65">
+              At CodexUniverse, we combine thoughtful design and modern
+              technology to turn ideas into practical digital solutions that
+              help businesses grow.
+            </p>
+            <div className="mt-6">
+              <PillButton href="#contact" variant="blue">
+                Let&apos;s Talk About Your Project
+              </PillButton>
+            </div>
+          </FadeUp>
+
+          {/* Right 3 Pillars */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-7">
+            {SITE_CONFIG.pillars.map((pillar, index) => (
+              <FadeUp
+                key={pillar.number}
+                delay={0.1 + index * 0.08}
+                className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 backdrop-blur-sm"
+              >
+                <span className="text-2xl font-bold text-white">
+                  {pillar.number}
+                </span>
+                <h3 className="mt-2 text-base font-bold text-white">
+                  {pillar.title}
+                </h3>
+                <p className="mt-1 text-xs text-white/55">{pillar.subtitle}</p>
+              </FadeUp>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

@@ -1,0 +1,43 @@
+"use client";
+
+import { Container } from "@/components/ui/Container";
+import { PillButton } from "@/components/ui/PillButton";
+import { AnimatedPlanetOrb } from "@/components/ui/AnimatedPlanetOrb";
+import { FadeUp } from "@/components/ui/MotionPrimitives";
+
+export function CtaSection() {
+  return (
+    <section id="contact" className="pb-20 pt-8 bg-brand-black">
+      <Container>
+        <FadeUp>
+          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#131311] px-7 py-14 sm:px-12 sm:py-20">
+            <div className="relative z-10 max-w-xl">
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+                Let&apos;s Build What&apos;s Next.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-white/65 sm:text-base">
+                Every great idea has the potential to become something
+                extraordinary. Let&apos;s turn yours into a digital experience
+                that makes an impact.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <PillButton href="mailto:hello@codexuniverse.com" variant="white">
+                  Start Your Project
+                </PillButton>
+                <PillButton href="#services" variant="outline-dark">
+                  Talk to Our Team
+                </PillButton>
+              </div>
+            </div>
+
+            {/* Animated Glowing Half-Planet Orb in Bottom-Right */}
+            <div className="pointer-events-none absolute -bottom-10 -right-16 opacity-90 sm:-right-8">
+              <AnimatedPlanetOrb variant="cta" />
+            </div>
+          </div>
+        </FadeUp>
+      </Container>
+    </section>
+  );
+}
