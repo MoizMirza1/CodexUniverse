@@ -33,7 +33,10 @@ export function HeroParticleField() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
+    const isTouchOrMobile =
+      window.innerWidth < 768 ||
+      window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReducedMotion || isTouchOrMobile) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;

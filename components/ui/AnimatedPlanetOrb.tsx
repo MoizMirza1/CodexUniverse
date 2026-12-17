@@ -38,10 +38,10 @@ export function AnimatedPlanetOrb({
           ease: "easeInOut",
         }}
         className={cn(
-          "absolute left-1/2 -translate-x-1/2 rounded-full blur-[80px] will-change-transform",
+          "absolute left-1/2 -translate-x-1/2 rounded-full will-change-transform",
           isHero
-            ? "-top-20 h-[420px] w-[92%] max-w-[1520px] bg-[radial-gradient(ellipse_at_50%_62%,rgba(147,197,253,0.45)_0%,rgba(22,119,255,0.62)_30%,rgba(22,119,255,0.18)_54%,transparent_76%)]"
-            : "top-6 h-[240px] w-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.6)_0%,rgba(22,119,255,0.75)_40%,rgba(22,119,255,0)_72%)]"
+            ? "-top-24 h-[440px] w-[96%] max-w-[1560px] bg-[radial-gradient(ellipse_at_50%_62%,rgba(147,197,253,0.42)_0%,rgba(22,119,255,0.52)_28%,rgba(22,119,255,0.16)_52%,transparent_74%)]"
+            : "top-6 h-[240px] w-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.5)_0%,rgba(22,119,255,0.65)_38%,rgba(22,119,255,0)_72%)]"
         )}
       />
 
@@ -68,11 +68,11 @@ export function AnimatedPlanetOrb({
           {/* Top-center bright atmospheric horizon specular flare */}
           <div className="absolute left-1/2 top-0 h-16 w-[480px] -translate-x-1/2 rounded-full bg-white/45 blur-2xl sm:w-[760px]" />
 
-          {/* Rotating orbital longitude/latitude surface texture */}
+          {/* Rotating orbital longitude/latitude surface texture (desktop only for 60fps mobile) */}
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 56, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0 opacity-30 will-change-transform"
+            className="absolute inset-0 hidden opacity-30 will-change-transform sm:block"
             style={{
               backgroundImage:
                 "radial-gradient(circle at 30% 18%, rgba(255,255,255,0.4) 0%, transparent 40%), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 34px)",

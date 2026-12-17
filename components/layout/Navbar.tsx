@@ -15,7 +15,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-brand-black/80 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-brand-black/95 lg:bg-brand-black/80 lg:backdrop-blur-md">
       <Container className="flex h-20 items-center justify-between sm:h-[86px]">
         <Link href="/" aria-label={SITE_CONFIG.name} className="flex items-center">
           <BrandLogo variant="dark" priority />

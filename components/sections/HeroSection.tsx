@@ -73,18 +73,18 @@ export function HeroSection() {
       {/* Antigravity-style Interactive Mouse Particle Field (Banner only) */}
       <HeroParticleField />
 
-      {/* Volumetric diagonal Electric Blue light rays with scroll + mouse parallax */}
+      {/* Volumetric diagonal Electric Blue light rays (pure soft radial-gradient = 0 GPU blur cost on mobile) */}
       <motion.div
         aria-hidden="true"
         style={{ x: beamX, y: beamScrollY }}
-        animate={{ opacity: [0.55, 0.8, 0.55], scale: [1, 1.04, 1] }}
+        animate={{ opacity: [0.6, 0.85, 0.6] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-28 -top-32 h-[620px] w-[620px] rotate-[-28deg] bg-[radial-gradient(ellipse_at_center,rgba(22,119,255,0.55)_0%,rgba(22,119,255,0.18)_42%,transparent_72%)] blur-3xl will-change-transform"
+        className="pointer-events-none absolute -right-40 -top-44 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle_at_center,rgba(22,119,255,0.45)_0%,rgba(22,119,255,0.18)_36%,rgba(22,119,255,0.04)_58%,transparent_74%)] will-change-transform"
       />
       <motion.div
         aria-hidden="true"
         style={{ x: beamX, y: beamMouseY }}
-        className="pointer-events-none absolute -right-10 top-10 h-[500px] w-[320px] rotate-[-35deg] bg-gradient-to-b from-brand-blue/35 via-brand-blue/10 to-transparent blur-2xl will-change-transform"
+        className="pointer-events-none absolute -right-16 -top-12 hidden h-[720px] w-[380px] rotate-[36deg] rounded-full bg-[radial-gradient(ellipse_at_50%_20%,rgba(56,152,255,0.32)_0%,rgba(22,119,255,0.1)_48%,transparent_72%)] will-change-transform sm:block"
       />
 
       {/* Subtle twinkling cosmic starlight specks */}

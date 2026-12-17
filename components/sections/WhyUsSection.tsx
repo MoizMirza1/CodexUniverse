@@ -78,12 +78,17 @@ export function WhyUsSection() {
             d="M 480 540 C 660 220, 1020 30, 1480 35 L 1480 110 C 1070 110, 760 275, 595 540 Z"
             fill="url(#codexRibbonFill)"
           />
-          {/* Crisp luminous Electric Blue inner rim along the arc */}
+          {/* Soft outer glow stroke + crisp luminous Electric Blue inner rim (no heavy SVG blur filter) */}
           <path
             d="M 595 540 C 760 275, 1070 110, 1480 110"
             stroke="url(#codexRibbonRim)"
-            strokeWidth="4"
-            filter="url(#ribbonGlow)"
+            strokeWidth="14"
+            strokeOpacity="0.22"
+          />
+          <path
+            d="M 595 540 C 760 275, 1070 110, 1480 110"
+            stroke="url(#codexRibbonRim)"
+            strokeWidth="3.5"
           />
         </svg>
       </motion.div>

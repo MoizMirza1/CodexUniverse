@@ -34,15 +34,15 @@ export function CtaSection() {
               style={{ y: orbRiseY }}
               className="pointer-events-none absolute inset-0 will-change-transform"
             >
-              {/* Bright white-blue atmospheric eclipse halo behind "What's Next." */}
+              {/* Bright white-blue atmospheric eclipse halo (pure radial-gradient = 0 GPU blur lag on mobile) */}
               <motion.div
-                animate={{ scale: [1, 1.05, 1], opacity: [0.8, 1, 0.8] }}
+                animate={{ opacity: [0.82, 1, 0.82] }}
                 transition={{
                   duration: 6.5,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -bottom-32 -right-24 h-[520px] w-[620px] rounded-full bg-[radial-gradient(ellipse_at_55%_45%,rgba(255,255,255,0.68)_0%,rgba(147,197,253,0.45)_26%,rgba(22,119,255,0.55)_48%,rgba(22,119,255,0.12)_68%,transparent_80%)] blur-[72px] sm:-bottom-28 sm:-right-16 sm:h-[640px] sm:w-[820px] lg:-bottom-32 lg:-right-10 lg:h-[720px] lg:w-[980px]"
+                className="absolute -bottom-32 -right-24 h-[540px] w-[640px] rounded-full bg-[radial-gradient(ellipse_at_55%_45%,rgba(255,255,255,0.52)_0%,rgba(147,197,253,0.36)_24%,rgba(22,119,255,0.44)_44%,rgba(22,119,255,0.12)_64%,transparent_76%)] sm:-bottom-28 sm:-right-16 sm:h-[660px] sm:w-[860px] lg:-bottom-32 lg:-right-10 lg:h-[760px] lg:w-[1040px]"
               />
 
               {/* Massive Electric Blue Planetary Dome rising from bottom-right */}
