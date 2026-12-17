@@ -13,6 +13,17 @@ import { PillButton } from "@/components/ui/PillButton";
 import { AnimatedPlanetOrb } from "@/components/ui/AnimatedPlanetOrb";
 import { SITE_CONFIG } from "@/constants/site";
 
+const cosmicStars = [
+  { left: "12%", top: "18%", size: 2.5, delay: 0 },
+  { left: "24%", top: "34%", size: 2, delay: 1.2 },
+  { left: "36%", top: "14%", size: 2, delay: 2.1 },
+  { left: "68%", top: "16%", size: 2.5, delay: 0.7 },
+  { left: "82%", top: "28%", size: 2, delay: 1.8 },
+  { left: "89%", top: "46%", size: 2.5, delay: 0.4 },
+  { left: "16%", top: "52%", size: 2, delay: 2.6 },
+  { left: "74%", top: "48%", size: 2, delay: 1.4 },
+];
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -71,6 +82,29 @@ export function HeroSection() {
         style={{ x: beamX, y: beamMouseY }}
         className="pointer-events-none absolute -right-10 top-10 h-[500px] w-[320px] rotate-[-35deg] bg-gradient-to-b from-brand-blue/35 via-brand-blue/10 to-transparent blur-2xl will-change-transform"
       />
+
+      {/* Subtle twinkling cosmic starlight specks */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {cosmicStars.map((star, idx) => (
+          <motion.span
+            key={idx}
+            style={{
+              left: star.left,
+              top: star.top,
+              width: star.size,
+              height: star.size,
+            }}
+            animate={{ opacity: [0.15, 0.7, 0.15], scale: [1, 1.35, 1] }}
+            transition={{
+              duration: 4 + (idx % 3),
+              repeat: Infinity,
+              delay: star.delay,
+              ease: "easeInOut",
+            }}
+            className="absolute rounded-full bg-sky-200 shadow-[0_0_8px_rgba(125,211,252,0.8)]"
+          />
+        ))}
+      </div>
 
       <Container className="relative z-10">
         <div className="mx-auto max-w-6xl text-center">
