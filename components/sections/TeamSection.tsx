@@ -14,30 +14,21 @@ const SWIPE_THRESHOLD = 42;
 export function TeamSection() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const sliderRef = useRef<HTMLDivElement>(null);
   const didDragRef = useRef(false);
 
-  const total = SITE_CONFIG.team.length;
-  const activeMember = SITE_CONFIG.team[selectedIndex];
+  const team = SITE_CONFIG.team;
+  const total = team.length;
+  const activeMember = team[selectedIndex];
 
-  const scrollThumbnailIntoView = (index: number) => {
-    const container = sliderRef.current;
-    if (!container) return;
-    const child = container.children[index] as HTMLElement | undefined;
-    if (child) {
-      child.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
-  };
+  // 1 member on the far-left under "EXPERTISE" (previous), and 3 members on the bottom-right (next 3)
+  const leftMemberIndex = (selectedIndex - 1 + total) % total;
+  const leftMember = team[leftMemberIndex];
+  const rightMemberIndices = [1, 2, 3].map((offset) => (selectedIndex + offset) % total);
 
   const goToMember = (nextIndex: number, dir: 1 | -1) => {
     const wrapped = (nextIndex + total) % total;
     setDirection(dir);
     setSelectedIndex(wrapped);
-    scrollThumbnailIntoView(wrapped);
   };
 
   const handlePrev = () => goToMember(selectedIndex - 1, -1);
@@ -65,29 +56,67 @@ export function TeamSection() {
   return (
     <section id="team" className="section-padding overflow-x-clip bg-brand-black">
       <Container>
+        {/* Massive Editorial Heading matching Figma */}
         <FadeUp>
-          <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+          <h2 className="text-3xl font-bold uppercase leading-[1.02] tracking-tight sm:text-5xl md:text-7xl lg:text-[86px] xl:text-[104px]">
             <span className="text-outline-dark">MEET </span>
             <span className="text-brand-white">OUR EXPERTS</span>
           </h2>
         </FadeUp>
 
-        {/* Interactive Team Showcase Card with Swipeable Thumbnail Slider */}
+        {/* Exact Figma 1085:77 Asymmetric Team Showcase Card */}
         <FadeUp delay={0.1}>
-          <div className="relative mt-10 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#17181c] via-[#151822] to-[#1677ff]/25 p-6 sm:p-8 lg:p-10">
-            <div className="grid items-end gap-8 lg:grid-cols-12">
-              {/* Vertical "EXPERTISE" label + Swipeable Featured Portrait */}
-              <div className="flex items-stretch gap-4 lg:col-span-5">
-                <div className="hidden items-center justify-center sm:flex">
+          <div className="relative mt-10 overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#151513] p-5 sm:p-8 lg:mt-12 lg:p-10">
+            {/* 5 Concentric Translucent Electric Blue Bottom-Glow Rings (Figma 1085:86) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 -bottom-24 flex items-center justify-center"
+            >
+              <div className="absolute h-[540px] w-[1400px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/15" />
+              <div className="absolute h-[420px] w-[1160px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/18" />
+              <div className="absolute h-[310px] w-[920px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/22" />
+              <div className="absolute h-[210px] w-[680px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/28" />
+              <div className="absolute h-[130px] w-[440px] rounded-full bg-brand-blue/45 blur-3xl" />
+            </div>
+
+            {/* Desktop 3-Zone Asymmetric Grid: [Left: EXPERTISE + 1 Thumb] | [Center: Big Portrait] | [Right: Bio + 3 Thumbs] */}
+            <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-7">
+              {/* ZONE 1 (Left, 2 cols on lg): Vertical EXPERTISE + 1 Bottom-Aligned Thumbnail */}
+              <div className="hidden flex-col justify-between lg:col-span-2 lg:flex">
+                <div className="flex flex-1 items-center justify-center py-6">
                   <span
                     style={{ writingMode: "vertical-rl" }}
-                    className="rotate-180 text-xs font-semibold tracking-[0.28em] text-white/65 uppercase"
+                    className="text-2xl font-semibold tracking-[0.16em] text-white uppercase xl:text-3xl"
                   >
                     EXPERTISE
                   </span>
                 </div>
 
-                <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-[24px] border border-white/15 bg-brand-deep lg:max-w-none">
+                <button
+                  type="button"
+                  onClick={() => goToMember(leftMemberIndex, -1)}
+                  className="group relative aspect-[3/4] w-full overflow-hidden rounded-[22px] border border-white/10 bg-brand-deep transition-all duration-300 hover:border-brand-blue hover:scale-[1.02] cursor-pointer"
+                >
+                  <Image
+                    src={leftMember.photo}
+                    alt={leftMember.name}
+                    fill
+                    unoptimized
+                    draggable={false}
+                    className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-brand-black/25 transition-opacity group-hover:opacity-0" />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent px-3 pb-2.5 pt-6 text-left">
+                    <p className="truncate text-xs font-semibold text-white">
+                      {leftMember.name.split(" ")[0]}
+                    </p>
+                  </div>
+                </button>
+              </div>
+
+              {/* ZONE 2 (Center-Left, 4 cols on lg): Tall Swipeable Featured Portrait */}
+              <div className="lg:col-span-4">
+                <div className="relative mx-auto aspect-[3/4] w-full max-w-[360px] overflow-hidden rounded-[24px] border border-white/15 bg-brand-deep shadow-2xl lg:aspect-auto lg:h-full lg:min-h-[520px] lg:max-w-none xl:min-h-[560px]">
                   <AnimatePresence mode="wait" custom={direction}>
                     <motion.div
                       key={activeMember.id}
@@ -115,37 +144,35 @@ export function TeamSection() {
                 </div>
               </div>
 
-              {/* Active Member Bio + Swipeable Horizontal Thumbnail Slider */}
-              <div className="flex h-full flex-col justify-between gap-8 lg:col-span-7">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeMember.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.28 }}
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue sm:text-sm">
-                      {activeMember.role}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                      {activeMember.name}
-                    </h3>
-                    <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/80 sm:text-lg">
-                      {activeMember.bio}
-                    </p>
-                    <div className="mt-6">
-                      <PillButton href="#contact" variant="white" size="sm">
-                        View More About Team
-                      </PillButton>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+              {/* ZONE 3 (Right, 6 cols on lg): Bio + CTA + Arrows on Top, 3 Thumbnails on Bottom */}
+              <div className="flex flex-col justify-between gap-8 lg:col-span-6 lg:pt-4">
+                <div className="space-y-6">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeMember.id}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.28 }}
+                    >
+                      <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue sm:text-sm">
+                        {activeMember.role}
+                      </p>
+                      <h3 className="mt-2 text-2xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+                        {activeMember.name}
+                      </h3>
+                      <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/80 sm:text-lg">
+                        {activeMember.bio}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
 
-                {/* Slider Controls + Swipeable Thumbnail Carousel */}
-                <div className="space-y-4">
-                  {/* Counter + Hint + Prev / Next Arrow Buttons */}
-                  <div className="flex items-center justify-between">
+                  {/* CTA + Slider Controls */}
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <PillButton href="/about" variant="white" size="md">
+                      View More About Team
+                    </PillButton>
+
                     <div className="flex items-center gap-3">
                       <span className="text-xs font-medium tracking-widest text-white/55">
                         <span className="font-bold text-white">
@@ -153,12 +180,6 @@ export function TeamSection() {
                         </span>{" "}
                         / {String(total).padStart(2, "0")}
                       </span>
-                      <span className="hidden text-[11px] text-white/35 sm:inline">
-                        Drag or swipe to explore
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2.5">
                       <button
                         type="button"
                         onClick={handlePrev}
@@ -177,56 +198,88 @@ export function TeamSection() {
                       </button>
                     </div>
                   </div>
-
-                  {/* Drag / Swipe Enabled Thumbnail Strip */}
-                  <motion.div
-                    ref={sliderRef}
-                    drag="x"
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.16}
-                    onDragEnd={handleSwipeEnd}
-                    className="flex cursor-grab active:cursor-grabbing gap-3.5 overflow-x-auto pb-2 select-none touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  >
-                    {SITE_CONFIG.team.map((member, index) => {
-                      const isActive = index === selectedIndex;
-                      return (
-                        <button
-                          key={member.id}
-                          type="button"
-                          onClick={() => {
-                            if (didDragRef.current) return;
-                            goToMember(
-                              index,
-                              index >= selectedIndex ? 1 : -1
-                            );
-                          }}
-                          className={`group relative aspect-[3/4] w-[42%] shrink-0 overflow-hidden rounded-2xl border bg-brand-deep transition-all duration-300 sm:w-[24%] md:w-[22%] lg:w-[19%] cursor-pointer ${
-                            isActive
-                              ? "border-brand-blue ring-2 ring-brand-blue/75 opacity-100"
-                              : "border-white/10 opacity-60 hover:opacity-95"
-                          }`}
-                        >
-                          <Image
-                            src={member.photo}
-                            alt={member.name}
-                            fill
-                            unoptimized
-                            draggable={false}
-                            className="pointer-events-none object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                          {!isActive && (
-                            <div className="absolute inset-0 bg-brand-black/30" />
-                          )}
-                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-2.5 pb-2 pt-6 text-left">
-                            <p className="truncate text-[11px] font-semibold text-white">
-                              {member.name.split(" ")[0]}
-                            </p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </motion.div>
                 </div>
+
+                {/* Desktop: 3 Bottom-Right Thumbnails (Swipeable & Clickable) */}
+                <motion.div
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.14}
+                  onDragEnd={handleSwipeEnd}
+                  className="hidden cursor-grab active:cursor-grabbing grid-cols-3 gap-5 select-none lg:grid"
+                >
+                  {rightMemberIndices.map((memberIdx) => {
+                    const member = team[memberIdx];
+                    return (
+                      <button
+                        key={member.id}
+                        type="button"
+                        onClick={() => {
+                          if (didDragRef.current) return;
+                          goToMember(memberIdx, 1);
+                        }}
+                        className="group relative aspect-[3/4] w-full overflow-hidden rounded-[22px] border border-white/10 bg-brand-deep transition-all duration-300 hover:border-brand-blue hover:scale-[1.02] cursor-pointer"
+                      >
+                        <Image
+                          src={member.photo}
+                          alt={member.name}
+                          fill
+                          unoptimized
+                          draggable={false}
+                          className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-brand-black/20 transition-opacity group-hover:opacity-0" />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent px-3 pb-2.5 pt-6 text-left">
+                          <p className="truncate text-xs font-semibold text-white">
+                            {member.name.split(" ")[0]}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </motion.div>
+
+                {/* Mobile & Tablet: Swipeable 5-Thumb Strip */}
+                <motion.div
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.16}
+                  onDragEnd={handleSwipeEnd}
+                  className="flex cursor-grab active:cursor-grabbing gap-3 overflow-x-auto pb-1 select-none touch-pan-y lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  {team.map((member, index) => {
+                    const isActive = index === selectedIndex;
+                    return (
+                      <button
+                        key={member.id}
+                        type="button"
+                        onClick={() => {
+                          if (didDragRef.current) return;
+                          goToMember(index, index >= selectedIndex ? 1 : -1);
+                        }}
+                        className={`group relative aspect-[3/4] w-[36%] shrink-0 overflow-hidden rounded-2xl border bg-brand-deep transition-all sm:w-[22%] cursor-pointer ${
+                          isActive
+                            ? "border-brand-blue ring-2 ring-brand-blue/75 opacity-100"
+                            : "border-white/10 opacity-65 hover:opacity-100"
+                        }`}
+                      >
+                        <Image
+                          src={member.photo}
+                          alt={member.name}
+                          fill
+                          unoptimized
+                          draggable={false}
+                          className="pointer-events-none object-cover"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-4 text-left">
+                          <p className="truncate text-[11px] font-semibold text-white">
+                            {member.name.split(" ")[0]}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </motion.div>
               </div>
             </div>
           </div>
