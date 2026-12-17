@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -15,7 +16,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="section-padding relative overflow-hidden bg-brand-black"
+      className="section-padding relative overflow-x-clip bg-brand-black"
     >
       {/* Background blue glow sweep */}
       <div
@@ -74,7 +75,7 @@ export function ProjectsSection() {
           </div>
         </FadeUp>
 
-        {/* Interactive Layered Project Showcase Cards (Image Placeholders) */}
+        {/* Layered Real Figma Project Showcase Cards */}
         <div className="mt-10">
           <AnimatePresence mode="wait">
             <motion.div
@@ -85,78 +86,63 @@ export function ProjectsSection() {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="grid items-center gap-6 lg:grid-cols-12"
             >
-              {/* Primary Featured Showcase Card */}
-              <div
-                style={{
-                  background: `linear-gradient(135deg, ${activeProject.accentFrom} 0%, ${activeProject.accentTo} 65%, #111110 100%)`,
-                }}
-                className="relative overflow-hidden rounded-3xl border border-white/15 p-6 shadow-2xl sm:p-8 lg:col-span-7"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-lg font-medium text-white sm:text-xl">
-                    {activeProject.badge}
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-black">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
+              {/* Primary Featured Card (Rectangle 77) */}
+              <div className="group relative aspect-[16/11] overflow-hidden rounded-[24px] border border-[#333] shadow-[0_4px_33px_rgba(0,0,0,0.4)] lg:col-span-7">
+                <Image
+                  src={activeProject.image}
+                  alt={activeProject.title}
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-black/25 to-brand-black" />
 
-                {/* Mock Browser / Project Preview Frame (replace with real Figma screenshot) */}
-                <div className="mt-6 rounded-2xl border border-white/15 bg-[#121316]/90 p-5 backdrop-blur-md">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-                    <span className="ml-auto rounded-full bg-brand-blue px-2.5 py-0.5 text-[10px] font-medium text-white">
-                      Live Preview Slot
-                    </span>
-                  </div>
-                  <div className="mt-8 flex flex-col justify-end">
-                    <span className="text-3xl font-bold tracking-tight text-white/15 sm:text-5xl lg:text-6xl">
-                      {activeProject.title}
-                    </span>
-                    <h3 className="-mt-4 text-2xl font-bold text-white sm:text-3xl">
-                      {activeProject.title}
-                    </h3>
-                    <p className="mt-2 max-w-lg text-xs leading-relaxed text-white/70 sm:text-sm">
-                      {activeProject.description}
-                    </p>
-                  </div>
+                <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-black shadow-lg transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="h-5 w-5" />
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                  <h3 className="text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                    {activeProject.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-xs leading-relaxed text-white/75 sm:text-sm">
+                    {activeProject.description}
+                  </p>
                 </div>
               </div>
 
-              {/* Secondary Angled Preview Card */}
-              <motion.div
-                whileHover={{ rotate: 0, y: -4 }}
-                transition={{ duration: 0.3 }}
-                className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-rose-200 via-purple-100 to-sky-100 p-6 text-brand-black shadow-xl lg:col-span-5 lg:rotate-[2deg]"
-              >
-                <span className="inline-block rounded-full bg-brand-black/10 px-3 py-1 text-[11px] font-semibold text-brand-black">
-                  {activeProject.secondaryTag}
-                </span>
-                <h4 className="mt-4 text-2xl font-bold tracking-tight">
-                  {activeProject.secondaryTitle}
-                </h4>
-                <p className="mt-2 text-xs leading-relaxed text-brand-black/65">
-                  Interactive UI placeholder — drop your exported Figma case
-                  study image here when ready.
-                </p>
+              {/* Secondary Angled Card Stack (Rectangle 78 + 76) */}
+              <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+                <motion.div
+                  whileHover={{ rotate: 0, y: -4 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative aspect-[16/10] overflow-hidden rounded-[24px] border border-[#333] shadow-[32px_16px_30px_rgba(0,0,0,0.35)] lg:rotate-[2deg]"
+                >
+                  <Image
+                    src={activeProject.secondaryImage}
+                    alt={`${activeProject.title} secondary showcase`}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-brand-black/80" />
+                </motion.div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-white/80 p-3 shadow-sm">
-                    <p className="text-[10px] text-brand-black/50">
-                      Conversion Lift
-                    </p>
-                    <p className="mt-1 text-lg font-bold text-brand-blue">
-                      +42%
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-brand-black p-3 text-white shadow-sm">
-                    <p className="text-[10px] text-white/55">Performance</p>
-                    <p className="mt-1 text-lg font-bold text-white">99/100</p>
-                  </div>
-                </div>
-              </motion.div>
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative hidden aspect-[16/8] overflow-hidden rounded-[24px] border border-[#333] opacity-85 shadow-xl sm:block"
+                >
+                  <Image
+                    src={activeProject.tertiaryImage}
+                    alt={`${activeProject.title} detail preview`}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-brand-black/85" />
+                </motion.div>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>

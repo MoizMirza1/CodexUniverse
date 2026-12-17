@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -73,21 +74,24 @@ export function AnimatedPlanetOrb({
           className="absolute -top-10 h-60 w-48 rotate-12 bg-gradient-to-r from-transparent via-white/25 to-transparent blur-2xl"
         />
 
-        {/* Subtle Codex watermark emblem on the planet dome */}
+        {/* Real Codex SVG watermark emblem on the planet dome */}
         <div
           className={cn(
             "absolute inset-x-0 flex items-center justify-center",
             isHero ? "top-10 sm:top-20" : "top-14"
           )}
         >
-          <span
+          <Image
+            src="/images/brand/codex-white.svg"
+            alt=""
+            width={274}
+            height={83}
+            unoptimized
             className={cn(
-              "font-bold tracking-tight text-white/[0.14] select-none",
-              isHero ? "text-4xl sm:text-7xl" : "text-3xl sm:text-4xl"
+              "h-auto opacity-20 select-none",
+              isHero ? "w-36 sm:w-64 lg:w-80" : "w-32 sm:w-44"
             )}
-          >
-            Codex
-          </span>
+          />
         </div>
 
         {/* Bottom seamless fade into Matte Black */}

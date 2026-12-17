@@ -27,10 +27,9 @@ export interface ProjectItem {
   title: string;
   badge: string;
   description: string;
-  accentFrom: string;
-  accentTo: string;
-  secondaryTitle: string;
-  secondaryTag: string;
+  image: string;
+  secondaryImage: string;
+  tertiaryImage: string;
 }
 
 export interface TeamMember {
@@ -38,8 +37,7 @@ export interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  initials: string;
-  accent: string;
+  photo: string;
 }
 
 export interface FaqItem {

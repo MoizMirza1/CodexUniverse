@@ -10,9 +10,9 @@ interface BrandLogoProps {
 }
 
 const variantSources: Record<Exclude<BrandLogoVariant, "auto">, string> = {
-  dark: "/images/brand/logo-dark.png",
-  blue: "/images/brand/logo-blue.png",
-  light: "/images/brand/logo-light.png",
+  dark: "/images/brand/codex-dark.svg",
+  blue: "/images/brand/codex-white.svg",
+  light: "/images/brand/codex-light.svg",
   icon: "/images/brand/logo-icon.png",
 };
 
@@ -30,7 +30,10 @@ export function BrandLogo({
         height={48}
         priority={priority}
         unoptimized
-        className={cn("h-10 w-10 sm:h-12 sm:w-12 rounded-lg object-cover", className)}
+        className={cn(
+          "h-10 w-10 sm:h-12 sm:w-12 rounded-lg object-cover",
+          className
+        )}
       />
     );
   }
@@ -42,19 +45,19 @@ export function BrandLogo({
           src={variantSources.light}
           alt="Codex Universe"
           width={287}
-          height={107}
+          height={87}
           priority={priority}
           unoptimized
-          className="h-10 w-auto object-contain sm:h-11 lg:h-14 dark:hidden"
+          className="h-9 w-auto object-contain sm:h-10 lg:h-12 dark:hidden"
         />
         <Image
           src={variantSources.dark}
           alt="Codex Universe"
           width={287}
-          height={107}
+          height={87}
           priority={priority}
           unoptimized
-          className="hidden h-10 w-auto object-contain sm:h-11 lg:h-14 dark:block"
+          className="hidden h-9 w-auto object-contain sm:h-10 lg:h-12 dark:block"
         />
       </span>
     );
@@ -65,10 +68,10 @@ export function BrandLogo({
       src={variantSources[variant]}
       alt="Codex Universe"
       width={287}
-      height={107}
+      height={87}
       priority={priority}
       unoptimized
-      className={cn("h-10 w-auto object-contain sm:h-11 lg:h-14", className)}
+      className={cn("h-9 w-auto object-contain sm:h-10 lg:h-12", className)}
     />
   );
 }
