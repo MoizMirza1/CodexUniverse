@@ -60,7 +60,7 @@ body {
 
 .text-outline-light {
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(24, 24, 21, 0.22);
+  -webkit-text-stroke: 1.6px rgba(24, 24, 21, 0.48);
 }
 
 @utility section-padding {

@@ -39,11 +39,13 @@ export function ProcessSection() {
                   A BETTER WAY TO BUILD.
                 </span>
               </h2>
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-brand-black/75 sm:text-base md:ml-auto">
-                Every successful digital product starts with a clear direction.
-                Our structured approach brings strategy, design, and technology
-                together to turn ideas into meaningful solutions.
-              </p>
+              <div className="mt-6 grid sm:grid-cols-12 sm:gap-8 sm:pl-8">
+                <p className="max-w-2xl text-[15px] leading-relaxed text-brand-black/75 sm:col-span-9 sm:col-start-4 sm:text-base">
+                  Every successful digital product starts with a clear direction.
+                  Our structured approach brings strategy, design, and technology
+                  together to turn ideas into meaningful solutions.
+                </p>
+              </div>
             </FadeUp>
 
             {/* 4 Numbered Process Steps with Scroll-Linked Electric Blue Progress Line */}
