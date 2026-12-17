@@ -1,20 +1,37 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
 import { FadeUp } from "@/components/ui/MotionPrimitives";
 import { SITE_CONFIG } from "@/constants/site";
 
 export function WhyUsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    mass: 0.25,
+  });
+  const arcY = useTransform(smooth, [0, 1], [28, -28]);
+  const arcRotate = useTransform(smooth, [0, 1], [-4, 4]);
+
   return (
     <section
+      ref={sectionRef}
       id="why-us"
       className="section-padding relative overflow-hidden bg-brand-black"
     >
-      {/* Subtle curved Electric Blue arc behind the pillars */}
-      <div
+      {/* Subtle curved Electric Blue arc with gentle scroll parallax */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-20 h-[460px] w-[620px] rounded-full border-[38px] border-brand-blue/20 blur-[1px]"
+        style={{ y: arcY, rotate: arcRotate }}
+        className="pointer-events-none absolute -right-24 top-20 h-[460px] w-[620px] rounded-full border-[38px] border-brand-blue/20 blur-[1px] will-change-transform"
       />
       <div
         aria-hidden="true"
@@ -57,7 +74,7 @@ export function WhyUsSection() {
               <FadeUp
                 key={pillar.number}
                 delay={0.1 + index * 0.08}
-                className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 backdrop-blur-sm"
+                className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-brand-blue/40 hover:bg-white/[0.04]"
               >
                 <span className="text-2xl font-bold text-white">
                   {pillar.number}

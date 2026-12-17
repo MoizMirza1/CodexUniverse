@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { MessageSquare, MousePointer2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
@@ -14,11 +15,14 @@ const automationIcons = [
   { src: "/images/bento/icon-gmail.png", alt: "Gmail" },
 ];
 
-const techStackIcons = [
+const techRowTop = [
   "/images/bento/tech-1.png",
   "/images/bento/tech-2.png",
   "/images/bento/tech-3.png",
   "/images/bento/tech-4.png",
+];
+
+const techRowBottom = [
   "/images/bento/tech-5.png",
   "/images/bento/tech-6.png",
   "/images/bento/tech-7.png",
@@ -26,6 +30,18 @@ const techStackIcons = [
 ];
 
 export function PossibilitiesSection() {
+  const whiteCardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: whiteCardRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.25,
+  });
+  const mockupY = useTransform(smoothProgress, [0, 1], [24, -24]);
+
   return (
     <section
       id="possibilities"
@@ -49,9 +65,12 @@ export function PossibilitiesSection() {
 
         {/* Bento Grid */}
         <div className="mt-12 space-y-5">
-          {/* Row 1: Full-width White Card with real Figma Product Dev Mockup */}
+          {/* Row 1: Full-width White Card with Parallax Product Mockup */}
           <FadeUp delay={0.05}>
-            <div className="relative grid overflow-hidden rounded-3xl bg-brand-white p-6 text-brand-black shadow-2xl sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div
+              ref={whiteCardRef}
+              className="relative grid overflow-hidden rounded-3xl bg-brand-white p-6 text-brand-black shadow-2xl sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-8"
+            >
               <div className="relative z-10 lg:col-span-5">
                 <h3 className="text-xl font-bold tracking-tight sm:text-2xl lg:text-3xl">
                   End-to-End Product Development
@@ -66,9 +85,10 @@ export function PossibilitiesSection() {
               <div className="relative mt-6 flex items-center justify-center lg:col-span-7 lg:mt-0">
                 <div className="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 rounded-full bg-brand-blue/20 blur-3xl" />
                 <motion.div
-                  whileHover={{ y: -5 }}
+                  style={{ y: mockupY }}
+                  whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.35 }}
-                  className="relative z-10 w-full max-w-[560px]"
+                  className="relative z-10 w-full max-w-[560px] will-change-transform"
                 >
                   <Image
                     src="/images/bento/product-dev-mockup.png"
@@ -87,7 +107,7 @@ export function PossibilitiesSection() {
           <div className="grid gap-5 md:grid-cols-2">
             {/* Left: Design That Makes Sense */}
             <FadeUp delay={0.1}>
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#162747]/70 via-[#191b22] to-[#161614] p-7 sm:p-8">
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#162747]/70 via-[#191b22] to-[#161614] p-7 transition-colors duration-300 hover:border-brand-blue/40 sm:p-8">
                 <div className="pointer-events-none absolute -top-16 left-1/2 h-48 w-64 -translate-x-1/2 rounded-full bg-brand-blue/25 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
                 <div className="relative mb-8 flex h-48 items-center justify-center rounded-2xl border border-white/10 bg-brand-black/40 p-4">
@@ -147,7 +167,7 @@ export function PossibilitiesSection() {
 
             {/* Right: Intelligence Through Automation */}
             <FadeUp delay={0.16}>
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#1a1c22] via-[#191d28] to-[#12264d]/75 p-7 sm:p-8">
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#1a1c22] via-[#191d28] to-[#12264d]/75 p-7 transition-colors duration-300 hover:border-brand-blue/40 sm:p-8">
                 <div className="pointer-events-none absolute -bottom-16 right-8 h-48 w-64 rounded-full bg-brand-blue/30 blur-3xl" />
 
                 <div className="relative mb-8 flex h-48 flex-col justify-center gap-4 rounded-2xl border border-white/10 bg-brand-black/40 p-5">
@@ -204,31 +224,62 @@ export function PossibilitiesSection() {
             </FadeUp>
           </div>
 
-          {/* Row 3: Full-width Dark Tech Stack Card with Real Figma Tech Icons */}
+          {/* Row 3: Full-width Dark Tech Stack Card with Smooth Infinite Dual Marquee */}
           <FadeUp delay={0.2}>
-            <div className="relative grid overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[#16181f] via-[#151d2e] to-[#112447]/80 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-8">
-              <div className="relative flex flex-wrap items-center gap-3.5 lg:col-span-5">
-                {techStackIcons.map((src, idx) => (
-                  <motion.div
-                    key={src}
-                    animate={{ y: [0, idx % 2 === 0 ? -5 : 5, 0] }}
-                    transition={{
-                      duration: 3.5 + idx * 0.3,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-brand-black/80 p-3 shadow-lg"
-                  >
-                    <Image
-                      src={src}
-                      alt={`Technology ${idx + 1}`}
-                      width={32}
-                      height={32}
-                      unoptimized
-                      className="h-7 w-7 object-contain"
-                    />
-                  </motion.div>
-                ))}
+            <div className="relative grid overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[#16181f] via-[#151d2e] to-[#112447]/80 p-7 transition-colors duration-300 hover:border-brand-blue/35 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+              <div className="relative space-y-3.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] lg:col-span-5">
+                {/* Top Marquee Row */}
+                <motion.div
+                  animate={{ x: ["0%", "-50%"] }}
+                  transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                  className="flex w-max gap-3.5 will-change-transform"
+                >
+                  {[...techRowTop, ...techRowTop, ...techRowTop, ...techRowTop].map(
+                    (src, idx) => (
+                      <div
+                        key={`top-${idx}`}
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-brand-black/80 p-3 shadow-lg"
+                      >
+                        <Image
+                          src={src}
+                          alt={`Tech stack ${idx + 1}`}
+                          width={32}
+                          height={32}
+                          unoptimized
+                          className="h-7 w-7 object-contain"
+                        />
+                      </div>
+                    )
+                  )}
+                </motion.div>
+
+                {/* Bottom Reverse Marquee Row */}
+                <motion.div
+                  animate={{ x: ["-50%", "0%"] }}
+                  transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+                  className="flex w-max gap-3.5 will-change-transform"
+                >
+                  {[
+                    ...techRowBottom,
+                    ...techRowBottom,
+                    ...techRowBottom,
+                    ...techRowBottom,
+                  ].map((src, idx) => (
+                    <div
+                      key={`bottom-${idx}`}
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-brand-black/80 p-3 shadow-lg"
+                    >
+                      <Image
+                        src={src}
+                        alt={`Tech stack ${idx + 5}`}
+                        width={32}
+                        height={32}
+                        unoptimized
+                        className="h-7 w-7 object-contain"
+                      />
+                    </div>
+                  ))}
+                </motion.div>
               </div>
 
               <div className="mt-8 lg:col-span-7 lg:mt-0">

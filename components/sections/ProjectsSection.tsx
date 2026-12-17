@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
@@ -12,6 +18,21 @@ import { SITE_CONFIG } from "@/constants/site";
 export function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeProject = SITE_CONFIG.projects[activeIndex];
+
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: showcaseRef,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.25,
+  });
+
+  // Multi-layer depth parallax between primary & secondary showcase cards
+  const primaryY = useTransform(smooth, [0, 1], [16, -16]);
+  const secondaryY = useTransform(smooth, [0, 1], [36, -36]);
 
   return (
     <section
@@ -50,7 +71,11 @@ export function ProjectsSection() {
                   {isSelected && (
                     <motion.span
                       layoutId="activeProjectTab"
-                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 320,
+                        damping: 28,
+                      }}
                       className="absolute inset-0 rounded-full bg-brand-blue"
                     />
                   )}
@@ -75,8 +100,8 @@ export function ProjectsSection() {
           </div>
         </FadeUp>
 
-        {/* Layered Real Figma Project Showcase Cards */}
-        <div className="mt-10">
+        {/* Layered Real Figma Project Showcase Cards with Multi-Layer Parallax */}
+        <div ref={showcaseRef} className="mt-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeProject.id}
@@ -86,8 +111,11 @@ export function ProjectsSection() {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="grid items-center gap-6 lg:grid-cols-12"
             >
-              {/* Primary Featured Card (Rectangle 77) */}
-              <div className="group relative aspect-[16/11] overflow-hidden rounded-[24px] border border-[#333] shadow-[0_4px_33px_rgba(0,0,0,0.4)] lg:col-span-7">
+              {/* Primary Featured Card */}
+              <motion.div
+                style={{ y: primaryY }}
+                className="group relative aspect-[16/11] overflow-hidden rounded-[24px] border border-[#333] shadow-[0_4px_33px_rgba(0,0,0,0.4)] will-change-transform lg:col-span-7"
+              >
                 <Image
                   src={activeProject.image}
                   alt={activeProject.title}
@@ -109,10 +137,13 @@ export function ProjectsSection() {
                     {activeProject.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Secondary Angled Card Stack (Rectangle 78 + 76) */}
-              <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+              {/* Secondary Angled Card Stack (Faster Parallax Layer) */}
+              <motion.div
+                style={{ y: secondaryY }}
+                className="grid gap-5 will-change-transform sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
+              >
                 <motion.div
                   whileHover={{ rotate: 0, y: -4 }}
                   transition={{ duration: 0.3 }}
@@ -142,7 +173,7 @@ export function ProjectsSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent to-brand-black/85" />
                 </motion.div>
-              </div>
+              </motion.div>
             </motion.div>
           </AnimatePresence>
         </div>

@@ -1,11 +1,24 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
 import { FadeUp } from "@/components/ui/MotionPrimitives";
 import { SITE_CONFIG } from "@/constants/site";
 
 export function ProcessSection() {
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 75%", "end 65%"],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.25,
+  });
+
   return (
     <section id="process" className="overflow-x-clip py-10 bg-brand-black">
       <Container size="wide">
@@ -33,29 +46,42 @@ export function ProcessSection() {
               </p>
             </FadeUp>
 
-            {/* 4 Numbered Process Steps */}
-            <div className="mt-12 divide-y divide-brand-black/10 border-t border-brand-black/10">
-              {SITE_CONFIG.processSteps.map((step, index) => (
-                <FadeUp
-                  key={step.number}
-                  delay={index * 0.08}
-                  className="grid gap-4 py-8 sm:grid-cols-12 sm:items-start sm:gap-8"
-                >
-                  <div className="sm:col-span-3">
-                    <span className="text-4xl font-bold tracking-tight text-brand-black/20 sm:text-5xl lg:text-6xl">
-                      {step.number}
-                    </span>
-                  </div>
-                  <div className="sm:col-span-9">
-                    <h3 className="text-lg font-bold text-brand-black sm:text-xl">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-black/65">
-                      {step.description}
-                    </p>
-                  </div>
-                </FadeUp>
-              ))}
+            {/* 4 Numbered Process Steps with Scroll-Linked Electric Blue Progress Line */}
+            <div ref={listRef} className="relative mt-12">
+              {/* Vertical Scroll Progress Track */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-4 left-0 top-4 hidden w-[3px] overflow-hidden rounded-full bg-brand-black/10 sm:block"
+              >
+                <motion.div
+                  style={{ scaleY, transformOrigin: "top" }}
+                  className="h-full w-full rounded-full bg-brand-blue will-change-transform"
+                />
+              </div>
+
+              <div className="divide-y divide-brand-black/10 border-t border-brand-black/10 sm:pl-8">
+                {SITE_CONFIG.processSteps.map((step, index) => (
+                  <FadeUp
+                    key={step.number}
+                    delay={index * 0.08}
+                    className="group grid gap-4 py-8 transition-colors sm:grid-cols-12 sm:items-start sm:gap-8"
+                  >
+                    <div className="sm:col-span-3">
+                      <span className="text-4xl font-bold tracking-tight text-brand-black/20 transition-colors duration-300 group-hover:text-brand-blue sm:text-5xl lg:text-6xl">
+                        {step.number}
+                      </span>
+                    </div>
+                    <div className="sm:col-span-9">
+                      <h3 className="text-lg font-bold text-brand-black sm:text-xl">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-black/65">
+                        {step.description}
+                      </p>
+                    </div>
+                  </FadeUp>
+                ))}
+              </div>
             </div>
 
             {/* Bottom Right CTAs */}

@@ -1,24 +1,75 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
 import { AnimatedPlanetOrb } from "@/components/ui/AnimatedPlanetOrb";
 import { SITE_CONFIG } from "@/constants/site";
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Scroll-linked subtle parallax for depth (GPU transform only)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.25,
+  });
+
+  const orbY = useTransform(smoothScroll, [0, 1], [0, 64]);
+  const orbScale = useTransform(smoothScroll, [0, 1], [1, 1.05]);
+  const beamScrollY = useTransform(smoothScroll, [0, 1], [0, -45]);
+
+  // Subtle desktop mouse parallax on the volumetric blue light beam
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const beamX = useSpring(mouseX, { stiffness: 80, damping: 20 });
+  const beamMouseY = useSpring(mouseY, { stiffness: 80, damping: 20 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx * -24);
+    mouseY.set(ny * -18);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
-    <section className="relative overflow-hidden bg-brand-black pt-28 sm:pt-36 md:pt-40">
-      {/* Volumetric diagonal Electric Blue light rays from top-right */}
+    <section
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative overflow-hidden bg-brand-black pt-28 sm:pt-36 md:pt-40"
+    >
+      {/* Volumetric diagonal Electric Blue light rays with scroll + mouse parallax */}
       <motion.div
         aria-hidden="true"
+        style={{ x: beamX, y: beamScrollY }}
         animate={{ opacity: [0.55, 0.8, 0.55], scale: [1, 1.04, 1] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-28 -top-32 h-[620px] w-[620px] rotate-[-28deg] bg-[radial-gradient(ellipse_at_center,rgba(22,119,255,0.55)_0%,rgba(22,119,255,0.18)_42%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -right-28 -top-32 h-[620px] w-[620px] rotate-[-28deg] bg-[radial-gradient(ellipse_at_center,rgba(22,119,255,0.55)_0%,rgba(22,119,255,0.18)_42%,transparent_72%)] blur-3xl will-change-transform"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 top-10 h-[500px] w-[320px] rotate-[-35deg] bg-gradient-to-b from-brand-blue/35 via-brand-blue/10 to-transparent blur-2xl"
+        style={{ x: beamX, y: beamMouseY }}
+        className="pointer-events-none absolute -right-10 top-10 h-[500px] w-[320px] rotate-[-35deg] bg-gradient-to-b from-brand-blue/35 via-brand-blue/10 to-transparent blur-2xl will-change-transform"
       />
 
       <Container className="relative z-10">
@@ -62,12 +113,13 @@ export function HeroSection() {
         </div>
       </Container>
 
-      {/* Full-bleed Animated Half-Earth / Planet Orb */}
+      {/* Full-bleed Animated Half-Earth / Planet Orb with Scroll Parallax */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mt-8 w-full sm:mt-10"
+        style={{ y: orbY, scale: orbScale }}
+        className="relative z-10 mt-8 w-full will-change-transform sm:mt-10"
       >
         <AnimatedPlanetOrb variant="hero" />
       </motion.div>

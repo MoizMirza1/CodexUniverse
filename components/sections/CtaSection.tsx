@@ -1,16 +1,33 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
 import { AnimatedPlanetOrb } from "@/components/ui/AnimatedPlanetOrb";
 import { FadeUp } from "@/components/ui/MotionPrimitives";
 
 export function CtaSection() {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end end"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    mass: 0.25,
+  });
+  const orbRiseY = useTransform(smooth, [0, 1], [54, 0]);
+
   return (
     <section id="contact" className="overflow-x-clip pb-20 pt-8 bg-brand-black">
       <Container>
         <FadeUp>
-          <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#131311] px-6 pt-12 pb-36 sm:px-12 sm:pt-16 sm:pb-24 md:py-20">
+          <div
+            ref={cardRef}
+            className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#131311] px-6 pt-12 pb-36 sm:px-12 sm:pt-16 sm:pb-24 md:py-20"
+          >
             <div className="relative z-10 max-w-xl">
               <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 Let&apos;s Build What&apos;s Next.
@@ -31,10 +48,13 @@ export function CtaSection() {
               </div>
             </div>
 
-            {/* Animated Glowing Half-Planet Orb in Bottom-Right */}
-            <div className="pointer-events-none absolute -bottom-16 -right-24 opacity-75 sm:-bottom-12 sm:-right-12 md:-bottom-10 md:-right-8 md:opacity-90">
+            {/* Animated Glowing Half-Planet Orb Rising Smoothly on Scroll */}
+            <motion.div
+              style={{ y: orbRiseY }}
+              className="pointer-events-none absolute -bottom-16 -right-24 opacity-75 will-change-transform sm:-bottom-12 sm:-right-12 md:-bottom-10 md:-right-8 md:opacity-90"
+            >
               <AnimatedPlanetOrb variant="cta" />
-            </div>
+            </motion.div>
           </div>
         </FadeUp>
       </Container>
