@@ -1,5 +1,11 @@
 import type { SiteConfig } from "@/types";
 
+export const BRAND_COLORS = {
+  matteBlack: "#181815",
+  electricBlue: "#1677FF",
+  pureWhite: "#FEFEFE",
+} as const;
+
 export const SITE_CONFIG: SiteConfig = {
   name: "Codex Universe",
   tagline: "Digital Agency & Software Studio",

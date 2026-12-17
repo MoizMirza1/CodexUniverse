@@ -1,16 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --primary: #0f172a;
-  --primary-foreground: #ffffff;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
+  /* Codex Universe Brand Palette */
+  --brand-black: #181815;
+  --brand-blue: #1677ff;
+  --brand-white: #fefefe;
+
+  /* Semantic Theme Tokens (Light) */
+  --background: var(--brand-white);
+  --foreground: var(--brand-black);
+  --primary: var(--brand-blue);
+  --primary-foreground: var(--brand-white);
+  --muted: #f4f4f2;
+  --muted-foreground: #5c5c56;
+  --border: #e5e5e0;
 }
 
 @theme inline {
+  /* Direct Brand Utilities: bg-brand-black, text-brand-blue, bg-brand-white, etc. */
+  --color-brand-black: var(--brand-black);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-white: var(--brand-white);
+
+  /* Semantic Utilities */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -26,13 +38,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #09090b;
-    --foreground: #fafafa;
-    --primary: #fafafa;
-    --primary-foreground: #09090b;
-    --muted: #18181b;
-    --muted-foreground: #a1a1aa;
-    --border: #27272a;
+    --background: var(--brand-black);
+    --foreground: var(--brand-white);
+    --primary: var(--brand-blue);
+    --primary-foreground: var(--brand-white);
+    --muted: #22221e;
+    --muted-foreground: #a8a8a0;
+    --border: #2e2e29;
   }
 }
 
