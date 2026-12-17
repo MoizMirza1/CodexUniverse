@@ -19,7 +19,7 @@ export function AnimatedPlanetOrb({
       aria-hidden="true"
       className={cn(
         "pointer-events-none relative select-none overflow-hidden",
-        isHero ? "mx-auto h-[230px] w-full max-w-[920px] sm:h-[290px] md:h-[340px]" : "h-[240px] w-[420px]",
+        isHero ? "mx-auto h-[250px] w-full max-w-[1280px] sm:h-[320px] lg:h-[380px] xl:h-[420px]" : "h-[240px] w-[420px]",
         className
       )}
     >
@@ -37,7 +37,7 @@ export function AnimatedPlanetOrb({
         className={cn(
           "absolute left-1/2 -translate-x-1/2 rounded-full blur-[55px]",
           isHero
-            ? "top-10 h-[360px] w-[760px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.65)_0%,rgba(22,119,255,0.75)_35%,rgba(22,119,255,0)_72%)]"
+            ? "top-10 h-[420px] w-[980px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.65)_0%,rgba(22,119,255,0.75)_35%,rgba(22,119,255,0)_72%)]"
             : "top-6 h-[240px] w-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.6)_0%,rgba(22,119,255,0.75)_40%,rgba(22,119,255,0)_72%)]"
         )}
       />
@@ -51,7 +51,7 @@ export function AnimatedPlanetOrb({
           "bg-[radial-gradient(ellipse_at_50%_12%,#6cb4ff_0%,#1677ff_28%,#0a3d9c_62%,#091224_88%,#181815_100%)]",
           "shadow-[0_-18px_80px_rgba(22,119,255,0.7),inset_0_8px_32px_rgba(255,255,255,0.55)]",
           isHero
-            ? "top-16 h-[740px] w-[740px] sm:top-20 sm:h-[860px] sm:w-[860px]"
+            ? "top-16 h-[780px] w-[780px] sm:top-20 sm:h-[960px] sm:w-[960px] lg:h-[1120px] lg:w-[1120px]"
             : "top-12 h-[440px] w-[440px]"
         )}
       >
@@ -99,8 +99,8 @@ export function AnimatedPlanetOrb({
         <motion.div
           animate={{ rotate: [-28, 28, -28] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          style={{ transformOrigin: "50% 420px" }}
-          className="absolute left-1/2 top-14 -ml-1.5 h-3 w-3 rounded-full bg-white shadow-[0_0_16px_4px_rgba(22,119,255,0.95)]"
+          style={{ transformOrigin: "50% 540px" }}
+          className="absolute left-1/2 top-16 -ml-1.5 h-3 w-3 rounded-full bg-white shadow-[0_0_16px_4px_rgba(22,119,255,0.95)]"
         />
       )}
 

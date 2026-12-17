@@ -22,12 +22,12 @@ export function HeroSection() {
       />
 
       <Container className="relative z-10">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-5xl text-center">
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl leading-[1.12] tracking-tight text-brand-white sm:text-5xl md:text-6xl lg:text-[64px] text-balance"
+            className="text-4xl leading-[1.1] tracking-tight text-brand-white sm:text-5xl md:text-6xl xl:text-[72px]"
           >
             <span className="font-light text-white/90">Building </span>
             <span className="font-bold text-white">Digital Experiences </span>
