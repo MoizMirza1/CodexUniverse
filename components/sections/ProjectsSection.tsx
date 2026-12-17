@@ -114,7 +114,7 @@ export function ProjectsSection() {
               {/* Primary Featured Card */}
               <motion.div
                 style={{ y: primaryY }}
-                className="group relative aspect-[16/11] overflow-hidden rounded-[24px] border border-[#333] shadow-[0_4px_33px_rgba(0,0,0,0.4)] will-change-transform lg:col-span-7"
+                className="group relative min-h-[290px] overflow-hidden rounded-[24px] border border-[#333] shadow-[0_4px_33px_rgba(0,0,0,0.4)] will-change-transform sm:aspect-[16/11] lg:col-span-7"
               >
                 <Image
                   src={activeProject.image}
@@ -129,11 +129,11 @@ export function ProjectsSection() {
                   <ArrowUpRight className="h-5 w-5" />
                 </span>
 
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
                   <h3 className="text-2xl font-bold tracking-tight text-white sm:text-4xl">
                     {activeProject.title}
                   </h3>
-                  <p className="mt-2 max-w-xl text-xs leading-relaxed text-white/75 sm:text-sm">
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
                     {activeProject.description}
                   </p>
                 </div>

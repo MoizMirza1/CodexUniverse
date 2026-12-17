@@ -80,7 +80,7 @@ export function PossibilitiesSection() {
               DIGITAL POSSIBILITIES
             </span>
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 md:ml-24 lg:ml-40 xl:ml-48">
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75 sm:text-base md:ml-24 lg:ml-40 xl:ml-48">
             We bring design, technology, and innovation together to build
             meaningful digital experiences that solve real-world problems and
             help businesses grow.
@@ -95,11 +95,11 @@ export function PossibilitiesSection() {
               ref={whiteCardRef}
               className="relative grid overflow-hidden rounded-3xl bg-brand-white text-brand-black shadow-2xl lg:min-h-[420px] lg:grid-cols-12 xl:min-h-[460px]"
             >
-              <div className="relative z-10 flex flex-col justify-end p-6 sm:p-10 lg:col-span-5 lg:p-12">
+              <div className="relative z-10 flex flex-col justify-end p-5 sm:p-10 lg:col-span-5 lg:p-12">
                 <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
                   End-to-End Product Development
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-brand-black/65 sm:text-[15px]">
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-brand-black/75 sm:text-base">
                   From the first concept to the final launch, we design and
                   develop web applications, mobile apps, and digital products
                   built around real business needs.
@@ -200,7 +200,7 @@ export function PossibilitiesSection() {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="absolute -right-2 top-3 z-20 h-16 w-16 overflow-hidden rounded-full border-2 border-purple-300/40 bg-[#9B5DE5] shadow-xl sm:h-20 sm:w-20"
+                    className="absolute right-0 top-2 z-20 h-12 w-12 overflow-hidden rounded-full border-2 border-purple-300/40 bg-[#9B5DE5] shadow-xl sm:-right-2 sm:top-3 sm:h-16 sm:w-16 md:h-20 md:w-20"
                   >
                     <Image
                       src="/images/bento/avatar-1.png"
@@ -219,7 +219,7 @@ export function PossibilitiesSection() {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="absolute -right-5 top-16 z-20 h-16 w-16 overflow-hidden rounded-full border-2 border-amber-200/40 bg-[#F9C784] shadow-xl sm:h-20 sm:w-20"
+                    className="absolute -right-1 top-12 z-20 h-12 w-12 overflow-hidden rounded-full border-2 border-amber-200/40 bg-[#F9C784] shadow-xl sm:-right-5 sm:top-16 sm:h-16 sm:w-16 md:h-20 md:w-20"
                   >
                     <Image
                       src="/images/bento/avatar-2.png"
@@ -237,7 +237,7 @@ export function PossibilitiesSection() {
                   <h3 className="text-xl font-bold text-white sm:text-2xl">
                     Design That Makes Sense
                   </h3>
-                  <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/65">
+                  <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-white/75 sm:text-base">
                     We create intuitive UI/UX experiences that combine
                     thoughtful design, seamless interactions, and user-focused
                     functionality.
@@ -253,7 +253,7 @@ export function PossibilitiesSection() {
                 <div className="pointer-events-none absolute -bottom-16 right-0 h-72 w-80 rounded-full bg-brand-blue/40 blur-[90px]" />
 
                 {/* App Icons + Tilted 3-Layer Stacked CRM Notification Deck */}
-                <div className="relative z-10 flex h-52 items-center gap-4 sm:h-56">
+                <div className="relative z-10 flex min-h-[200px] flex-col justify-center gap-5 sm:h-56 sm:flex-row sm:items-center sm:gap-4">
                   {/* Row of 4 App Squircle Icons */}
                   <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                     {automationIcons.map((item, idx) => (
@@ -265,7 +265,7 @@ export function PossibilitiesSection() {
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
-                        className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#232320] p-2.5 shadow-lg sm:h-14 sm:w-14"
+                        className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#232320] p-2 shadow-lg sm:h-14 sm:w-14 sm:p-2.5"
                       >
                         <Image
                           src={item.src}
@@ -279,7 +279,7 @@ export function PossibilitiesSection() {
                     ))}
                   </div>
 
-                  {/* Tilted 3-Layer Stacked Notification Card (bleeding right) */}
+                  {/* Tilted 3-Layer Stacked Notification Card (clean on 320px, tilted right on sm+) */}
                   <motion.div
                     animate={{ y: [0, -6, 0] }}
                     transition={{
@@ -287,24 +287,24 @@ export function PossibilitiesSection() {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="relative -mr-14 ml-auto w-[250px] shrink-0 -rotate-[6deg] will-change-transform sm:-mr-16 sm:w-[300px]"
+                    className="relative w-full shrink-0 will-change-transform sm:-mr-16 sm:ml-auto sm:w-[300px] sm:-rotate-[6deg]"
                   >
                     {/* Back layer 2 */}
-                    <div className="absolute -top-4 left-4 right-0 h-16 rounded-2xl border border-white/[0.06] bg-[#21211e]/70" />
+                    <div className="absolute -top-3.5 left-4 right-0 h-16 rounded-2xl border border-white/[0.06] bg-[#21211e]/70" />
                     {/* Back layer 1 */}
-                    <div className="absolute -top-2 left-2 right-0 h-16 rounded-2xl border border-white/[0.08] bg-[#262623]/85" />
+                    <div className="absolute -top-1.5 left-2 right-0 h-16 rounded-2xl border border-white/[0.08] bg-[#262623]/85" />
                     {/* Front Active Notification Card */}
-                    <div className="relative flex items-center gap-3.5 rounded-2xl border border-white/15 bg-[#2d2d29]/95 px-4 py-4 shadow-2xl backdrop-blur-md">
+                    <div className="relative flex items-center gap-3 rounded-2xl border border-white/15 bg-[#2d2d29]/95 px-3.5 py-3.5 shadow-2xl backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-4">
                       <Image
                         src="/images/bento/avatar-alena.png"
                         alt="Alena Rossie"
                         width={42}
                         height={42}
                         unoptimized
-                        className="h-10 w-10 shrink-0 rounded-full border border-white/20 object-cover"
+                        className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-cover sm:h-10 sm:w-10"
                       />
                       <div className="min-w-0">
-                        <p className="text-[11px] font-medium text-white/55">
+                        <p className="text-xs font-medium text-white/65">
                           Alena Rossie
                         </p>
                         <p className="truncate text-xs font-semibold text-white sm:text-sm">
@@ -316,11 +316,11 @@ export function PossibilitiesSection() {
                 </div>
 
                 {/* Bottom Copy */}
-                <div className="relative z-10 mt-4">
+                <div className="relative z-10 mt-6 sm:mt-4">
                   <h3 className="text-xl font-bold text-white sm:text-2xl">
                     Intelligence Through Automation
                   </h3>
-                  <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/65">
+                  <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-white/75 sm:text-base">
                     We streamline complex operations using AI agents, smart
                     integrations, and automated pipelines that save hours every
                     single day.
@@ -416,7 +416,7 @@ export function PossibilitiesSection() {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="mb-8 ml-auto flex max-w-full items-center gap-3.5 rounded-2xl border border-white/15 bg-[#2a2a27]/90 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:-mr-14 sm:-rotate-[5deg] sm:px-5 sm:py-4"
+                  className="mb-8 flex max-w-full flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-[#2a2a27]/90 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:ml-auto sm:flex-nowrap sm:gap-3.5 sm:-mr-14 sm:-rotate-[5deg] sm:px-5 sm:py-4"
                 >
                   <div className="flex shrink-0 items-center gap-2">
                     {[
@@ -426,7 +426,7 @@ export function PossibilitiesSection() {
                     ].map((src, idx) => (
                       <div
                         key={src}
-                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-2 shadow-sm sm:h-11 sm:w-11"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm sm:h-11 sm:w-11 sm:p-2"
                       >
                         <Image
                           src={src}
@@ -434,16 +434,16 @@ export function PossibilitiesSection() {
                           width={26}
                           height={26}
                           unoptimized
-                          className="h-6 w-6 object-contain"
+                          className="h-5 w-5 object-contain sm:h-6 sm:w-6"
                         />
                       </div>
                     ))}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-white sm:text-sm">
+                    <p className="text-sm font-bold text-white">
                       New integration
                     </p>
-                    <p className="truncate text-[11px] text-white/60 sm:text-xs">
+                    <p className="text-xs text-white/70">
                       Connect your business tools seamlessly.
                     </p>
                   </div>
@@ -453,7 +453,7 @@ export function PossibilitiesSection() {
                   <h3 className="text-xl font-bold text-white sm:text-2xl">
                     Technology Built for What&apos;s Next
                   </h3>
-                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-white/65">
+                  <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-white/75 sm:text-base">
                     From the first concept to the final launch, we design and
                     develop web applications, mobile apps, and digital products
                     built around real business needs.

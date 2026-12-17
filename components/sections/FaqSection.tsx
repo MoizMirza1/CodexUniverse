@@ -57,7 +57,7 @@ export function FaqSection() {
                     onClick={() => setOpenId(isOpen ? "" : faq.id)}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5 cursor-pointer"
                   >
-                    <span className="text-sm font-semibold sm:text-base">
+                    <span className="text-[15px] font-semibold sm:text-lg">
                       {faq.question}
                     </span>
                     <span
@@ -83,7 +83,7 @@ export function FaqSection() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <div className="px-5 pb-5 text-xs leading-relaxed text-white/90 sm:px-6 sm:pb-6 sm:text-sm">
+                        <div className="px-5 pb-5 text-sm leading-relaxed text-white/90 sm:px-6 sm:pb-6 sm:text-base">
                           {faq.answer}
                         </div>
                       </motion.div>

@@ -92,7 +92,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/65 sm:text-base"
+            className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-white/75 sm:text-lg"
           >
             {SITE_CONFIG.description}
           </motion.p>

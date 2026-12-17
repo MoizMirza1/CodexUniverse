@@ -39,7 +39,7 @@ export function ProcessSection() {
                   A BETTER WAY TO BUILD.
                 </span>
               </h2>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-brand-black/65 md:ml-auto">
+              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-brand-black/75 sm:text-base md:ml-auto">
                 Every successful digital product starts with a clear direction.
                 Our structured approach brings strategy, design, and technology
                 together to turn ideas into meaningful solutions.
@@ -72,10 +72,10 @@ export function ProcessSection() {
                       </span>
                     </div>
                     <div className="sm:col-span-9">
-                      <h3 className="text-lg font-bold text-brand-black sm:text-xl">
+                      <h3 className="text-xl font-bold text-brand-black sm:text-2xl">
                         {step.title}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-black/65">
+                      <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-brand-black/75 sm:text-base">
                         {step.description}
                       </p>
                     </div>

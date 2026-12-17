@@ -40,11 +40,11 @@ export function WhyUsSection() {
 
       <Container className="relative z-10">
         <FadeUp className="text-center">
-          <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+          <h2 className="text-[26px] font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-outline-dark">WHY </span>
             <span className="text-brand-white">CODEXUNIVERSE</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-white/75 sm:text-lg">
             <span className="font-semibold text-white">
               Technology built around your vision.
             </span>{" "}
@@ -56,7 +56,7 @@ export function WhyUsSection() {
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-12">
           {/* Left Copy + CTA */}
           <FadeUp delay={0.08} className="lg:col-span-5">
-            <p className="max-w-md text-sm leading-relaxed text-white/65">
+            <p className="max-w-md text-[15px] leading-relaxed text-white/75 sm:text-base">
               At CodexUniverse, we combine thoughtful design and modern
               technology to turn ideas into practical digital solutions that
               help businesses grow.
@@ -76,13 +76,13 @@ export function WhyUsSection() {
                 delay={0.1 + index * 0.08}
                 className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-brand-blue/40 hover:bg-white/[0.04]"
               >
-                <span className="text-2xl font-bold text-white">
+                <span className="text-2xl font-bold text-white sm:text-3xl">
                   {pillar.number}
                 </span>
-                <h3 className="mt-2 text-base font-bold text-white">
+                <h3 className="mt-2 text-lg font-bold text-white">
                   {pillar.title}
                 </h3>
-                <p className="mt-1 text-xs text-white/55">{pillar.subtitle}</p>
+                <p className="mt-1.5 text-sm text-white/70">{pillar.subtitle}</p>
               </FadeUp>
             ))}
           </div>

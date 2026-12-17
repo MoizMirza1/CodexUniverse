@@ -47,10 +47,10 @@ export function ServicesSection() {
                   )}
 
                   <div className="relative z-10">
-                    <h3 className="text-base font-bold text-white">
+                    <h3 className="text-lg font-bold text-white sm:text-xl">
                       {service.title}
                     </h3>
-                    <p className="mt-3 text-xs leading-relaxed text-white/65">
+                    <p className="mt-3 text-[15px] leading-relaxed text-white/75">
                       {service.description}
                     </p>
                   </div>
@@ -76,7 +76,7 @@ export function ServicesSection() {
           delay={0.15}
           className="mt-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"
         >
-          <p className="max-w-md text-xs leading-relaxed text-white/60 sm:text-sm">
+          <p className="max-w-lg text-[15px] leading-relaxed text-white/75 sm:text-base">
             From innovative digital products to intelligent automation, we
             provide the expertise and technology to bring your business ideas to
             life.

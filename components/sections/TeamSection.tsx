@@ -125,13 +125,13 @@ export function TeamSection() {
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.28 }}
                   >
-                    <p className="text-xs font-medium uppercase tracking-widest text-brand-blue">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue sm:text-sm">
                       {activeMember.role}
                     </p>
                     <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
                       {activeMember.name}
                     </h3>
-                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+                    <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/80 sm:text-lg">
                       {activeMember.bio}
                     </p>
                     <div className="mt-6">
@@ -200,7 +200,7 @@ export function TeamSection() {
                               index >= selectedIndex ? 1 : -1
                             );
                           }}
-                          className={`group relative aspect-[3/4] w-[38%] shrink-0 overflow-hidden rounded-2xl border bg-brand-deep transition-all duration-300 sm:w-[24%] md:w-[22%] lg:w-[19%] cursor-pointer ${
+                          className={`group relative aspect-[3/4] w-[42%] shrink-0 overflow-hidden rounded-2xl border bg-brand-deep transition-all duration-300 sm:w-[24%] md:w-[22%] lg:w-[19%] cursor-pointer ${
                             isActive
                               ? "border-brand-blue ring-2 ring-brand-blue/75 opacity-100"
                               : "border-white/10 opacity-60 hover:opacity-95"
