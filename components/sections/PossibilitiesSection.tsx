@@ -23,6 +23,10 @@ const outerRingIcons = [
   "/images/bento/tech-3.png",
   "/images/bento/tech-2.png",
   "/images/bento/tech-4.png",
+  "/images/bento/icon-slack.png",
+  "/images/bento/icon-hubspot.png",
+  "/images/bento/icon-gmail.png",
+  "/images/bento/icon-intercom.png",
 ];
 
 const innerRingIcons = [
@@ -31,6 +35,9 @@ const innerRingIcons = [
   "/images/bento/icon-intercom.png",
   "/images/bento/tech-3.png",
   "/images/bento/tech-1.png",
+  "/images/bento/tech-6.png",
+  "/images/bento/tech-7.png",
+  "/images/bento/tech-4.png",
 ];
 
 function CursorPointerSvg() {
@@ -337,17 +344,17 @@ export function PossibilitiesSection() {
               <div className="pointer-events-none absolute inset-x-24 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
               <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-[480px] rounded-full bg-brand-blue/35 blur-[100px]" />
 
-              {/* Left: Rotating Dual Concentric Orbital Wheel of Tech Stack Icons */}
-              <div className="relative h-[240px] overflow-hidden sm:h-[280px] lg:col-span-5 lg:h-auto">
-                {/* Outer Ring (Clockwise) */}
+              {/* Left: Large Dense Rotating Dual Concentric Orbital Wheel (12 outer + 8 inner) */}
+              <div className="relative h-[280px] overflow-hidden sm:h-[340px] lg:col-span-5 lg:h-auto lg:min-h-[400px]">
+                {/* Outer Ring (12 large squircle tiles rotating clockwise) */}
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{
-                    duration: 46,
+                    duration: 54,
                     repeat: Infinity,
                     ease: "linear",
                   }}
-                  className="absolute -bottom-36 -left-32 h-[380px] w-[380px] will-change-transform sm:-bottom-40 sm:-left-28 sm:h-[440px] sm:w-[440px]"
+                  className="absolute -bottom-44 -left-36 h-[480px] w-[480px] will-change-transform sm:-bottom-52 sm:-left-36 sm:h-[580px] sm:w-[580px] lg:-bottom-56 lg:-left-36 lg:h-[640px] lg:w-[640px]"
                 >
                   {outerRingIcons.map((src, i) => {
                     const angle = (i / outerRingIcons.length) * 360;
@@ -355,32 +362,32 @@ export function PossibilitiesSection() {
                       <div
                         key={`outer-${i}`}
                         style={{
-                          transform: `rotate(${angle}deg) translate(190px) rotate(-${angle}deg)`,
+                          transform: `rotate(${angle}deg) translate(250px) rotate(-${angle}deg)`,
                         }}
-                        className="absolute left-1/2 top-1/2 -ml-7 -mt-7 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#232320] p-3 shadow-xl sm:-ml-8 sm:-mt-8 sm:h-16 sm:w-16"
+                        className="absolute left-1/2 top-1/2 -ml-8 -mt-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[#232320] p-3 shadow-xl sm:-ml-9 sm:-mt-9 sm:h-[74px] sm:w-[74px]"
                       >
                         <Image
                           src={src}
                           alt={`Tech ${i + 1}`}
-                          width={34}
-                          height={34}
+                          width={38}
+                          height={38}
                           unoptimized
-                          className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+                          className="h-8 w-8 object-contain sm:h-9 sm:w-9"
                         />
                       </div>
                     );
                   })}
                 </motion.div>
 
-                {/* Inner Ring (Counter-Clockwise) */}
+                {/* Inner Ring (8 squircle tiles rotating counter-clockwise) */}
                 <motion.div
                   animate={{ rotate: -360 }}
                   transition={{
-                    duration: 34,
+                    duration: 38,
                     repeat: Infinity,
                     ease: "linear",
                   }}
-                  className="absolute -bottom-24 -left-20 h-[240px] w-[240px] will-change-transform sm:-bottom-24 sm:-left-16 sm:h-[260px] sm:w-[260px]"
+                  className="absolute -bottom-28 -left-24 h-[320px] w-[320px] will-change-transform sm:-bottom-32 sm:-left-20 sm:h-[360px] sm:w-[360px] lg:-bottom-36 lg:-left-20 lg:h-[390px] lg:w-[390px]"
                 >
                   {innerRingIcons.map((src, i) => {
                     const angle = (i / innerRingIcons.length) * 360;
@@ -388,17 +395,17 @@ export function PossibilitiesSection() {
                       <div
                         key={`inner-${i}`}
                         style={{
-                          transform: `rotate(${angle}deg) translate(108px) rotate(-${angle}deg)`,
+                          transform: `rotate(${angle}deg) translate(152px) rotate(-${angle}deg)`,
                         }}
-                        className="absolute left-1/2 top-1/2 -ml-6 -mt-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#262623] p-2.5 shadow-lg sm:-ml-7 sm:-mt-7 sm:h-14 sm:w-14"
+                        className="absolute left-1/2 top-1/2 -ml-7 -mt-7 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#272724] p-2.5 shadow-lg sm:-ml-8 sm:-mt-8 sm:h-16 sm:w-16"
                       >
                         <Image
                           src={src}
                           alt={`Inner tech ${i + 1}`}
-                          width={28}
-                          height={28}
+                          width={34}
+                          height={34}
                           unoptimized
-                          className="h-6 w-6 object-contain"
+                          className="h-7 w-7 object-contain sm:h-8 sm:w-8"
                         />
                       </div>
                     );

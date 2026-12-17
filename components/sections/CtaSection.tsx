@@ -39,10 +39,10 @@ export function CtaSection() {
               </p>
 
               <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-3.5">
-                <PillButton href="mailto:hello@codexuniverse.com" variant="white" className="w-full sm:w-auto">
+                <PillButton href="/contact" variant="white" className="w-full sm:w-auto">
                   Start Your Project
                 </PillButton>
-                <PillButton href="#services" variant="outline-dark" className="w-full sm:w-auto">
+                <PillButton href="/#services" variant="outline-dark" className="w-full sm:w-auto">
                   Talk to Our Team
                 </PillButton>
               </div>

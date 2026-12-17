@@ -33,7 +33,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden lg:block">
-          <PillButton href="#contact" variant="white" size="sm">
+          <PillButton href="/contact" variant="white" size="sm">
             Start a Project
           </PillButton>
         </div>
@@ -71,7 +71,7 @@ export function Navbar() {
               ))}
               <div className="pt-3" onClick={() => setMobileOpen(false)}>
                 <PillButton
-                  href="#contact"
+                  href="/contact"
                   variant="white"
                   size="sm"
                   className="w-full justify-between"

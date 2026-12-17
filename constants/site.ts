@@ -25,18 +25,36 @@ export const WHATSAPP_CONFIG = {
   ],
 } as const;
 
+export const SOCIAL_LINKS = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/codexuniverse",
+    handle: "@codexuniverse",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/codexuniverse",
+    handle: "Codex Universe",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/codexuniverse",
+    handle: "Codex Universe",
+  },
+] as const;
+
 export const SITE_CONFIG: SiteConfig = {
   name: "Codex Universe",
   tagline: "Digital Agency & Software Studio",
   description:
     "We design, develop, and deliver innovative digital solutions — from AI-powered applications to seamless web experiences — helping businesses turn ideas into reality.",
   navLinks: [
-    { label: "Services", href: "#services" },
-    { label: "Products", href: "#possibilities" },
-    { label: "Case Studies", href: "#projects" },
-    { label: "About", href: "#why-us" },
-    { label: "Career", href: "#team" },
-    { label: "Contact", href: "#contact" },
+    { label: "Services", href: "/#services" },
+    { label: "Products", href: "/#possibilities" },
+    { label: "Case Studies", href: "/#projects" },
+    { label: "About", href: "/#why-us" },
+    { label: "Career", href: "/#team" },
+    { label: "Contact", href: "/contact" },
   ],
   services: [
     {
