@@ -60,17 +60,17 @@ export function HeroSection() {
             </PillButton>
           </motion.div>
         </div>
-
-        {/* Animated Half-Earth / Planet Orb */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 sm:mt-10"
-        >
-          <AnimatedPlanetOrb variant="hero" />
-        </motion.div>
       </Container>
+
+      {/* Full-bleed Animated Half-Earth / Planet Orb */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mt-8 w-full sm:mt-10"
+      >
+        <AnimatedPlanetOrb variant="hero" />
+      </motion.div>
     </section>
   );
 }

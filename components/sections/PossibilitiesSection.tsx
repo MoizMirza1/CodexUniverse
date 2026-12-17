@@ -34,7 +34,7 @@ const techOrbitIcons = [
 
 export function PossibilitiesSection() {
   return (
-    <section id="possibilities" className="section-padding bg-brand-black">
+    <section id="possibilities" className="section-padding overflow-x-clip bg-brand-black">
       <Container>
         {/* Outlined + Bold Heading */}
         <FadeUp>

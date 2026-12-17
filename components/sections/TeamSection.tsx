@@ -13,7 +13,7 @@ export function TeamSection() {
   const activeMember = SITE_CONFIG.team[selectedIndex];
 
   return (
-    <section id="team" className="section-padding bg-brand-black">
+    <section id="team" className="section-padding overflow-x-clip bg-brand-black">
       <Container>
         <FadeUp>
           <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">

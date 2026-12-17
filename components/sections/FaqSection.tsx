@@ -12,7 +12,7 @@ export function FaqSection() {
   const [openId, setOpenId] = useState<string>(SITE_CONFIG.faqs[0].id);
 
   return (
-    <section id="faqs" className="section-padding bg-brand-black">
+    <section id="faqs" className="section-padding overflow-x-clip bg-brand-black">
       <Container>
         {/* Top Row: FAQS Heading + Dual CTAs */}
         <FadeUp className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">

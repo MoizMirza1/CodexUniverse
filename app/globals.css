@@ -40,13 +40,16 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   background: var(--brand-black);
   color: var(--brand-white);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Signature hollow outlined display typography from Figma */

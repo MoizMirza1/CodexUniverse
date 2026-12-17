@@ -11,7 +11,7 @@ export function ServicesSection() {
   const [activeId, setActiveId] = useState<string>(SITE_CONFIG.services[0].id);
 
   return (
-    <section id="services" className="section-padding bg-brand-black">
+    <section id="services" className="section-padding overflow-x-clip bg-brand-black">
       <Container>
         <FadeUp>
           <h2 className="text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">

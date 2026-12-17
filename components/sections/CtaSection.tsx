@@ -7,7 +7,7 @@ import { FadeUp } from "@/components/ui/MotionPrimitives";
 
 export function CtaSection() {
   return (
-    <section id="contact" className="pb-20 pt-8 bg-brand-black">
+    <section id="contact" className="overflow-x-clip pb-20 pt-8 bg-brand-black">
       <Container>
         <FadeUp>
           <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#131311] px-6 pt-12 pb-36 sm:px-12 sm:pt-16 sm:pb-24 md:py-20">

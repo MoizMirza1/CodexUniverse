@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/constants/site";
 
 export function ProcessSection() {
   return (
-    <section id="process" className="py-10 bg-brand-black">
+    <section id="process" className="overflow-x-clip py-10 bg-brand-black">
       <Container size="wide">
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-brand-white px-5 py-10 text-brand-black sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           {/* Soft Electric Blue Top-Right Ambient Wash */}
