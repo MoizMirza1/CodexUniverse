@@ -9,32 +9,51 @@ import { PillButton } from "@/components/ui/PillButton";
 import { FadeUp } from "@/components/ui/MotionPrimitives";
 import { SITE_CONFIG } from "@/constants/site";
 
-const SWIPE_THRESHOLD = 42;
+const SWIPE_THRESHOLD = 40;
 
 export function TeamSection() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const didDragRef = useRef(false);
+  const mobileSliderRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const team = SITE_CONFIG.team;
   const total = team.length;
   const activeMember = team[selectedIndex];
 
-  // 1 member on the far-left under "EXPERTISE" (previous), and 3 members on the bottom-right (next 3)
+  // 1 member on far-left under "EXPERTISE" (previous), 3 members on bottom-right (next 3)
   const leftMemberIndex = (selectedIndex - 1 + total) % total;
   const leftMember = team[leftMemberIndex];
-  const rightMemberIndices = [1, 2, 3].map((offset) => (selectedIndex + offset) % total);
+  const rightMemberIndices = [1, 2, 3].map(
+    (offset) => (selectedIndex + offset) % total
+  );
+
+  const scrollMobileThumb = (index: number) => {
+    const container = mobileSliderRef.current;
+    if (!container) return;
+    const child = container.children[index] as HTMLElement | undefined;
+    if (child) {
+      child.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+  };
 
   const goToMember = (nextIndex: number, dir: 1 | -1) => {
     const wrapped = (nextIndex + total) % total;
     setDirection(dir);
     setSelectedIndex(wrapped);
+    scrollMobileThumb(wrapped);
   };
 
   const handlePrev = () => goToMember(selectedIndex - 1, -1);
   const handleNext = () => goToMember(selectedIndex + 1, 1);
 
-  const handleSwipeEnd = (
+  // Desktop mouse drag handler for the 3-card row & featured portrait
+  const handleDesktopDragEnd = (
     _event: MouseEvent | TouchEvent | PointerEvent,
     info: PanInfo
   ) => {
@@ -50,6 +69,32 @@ export function TeamSection() {
       handleNext();
     } else if (offset.x > SWIPE_THRESHOLD || velocity.x > 300) {
       handlePrev();
+    }
+  };
+
+  // Native mobile touch swipe on the featured portrait (never blocks vertical page scroll)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    const touch = e.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+
+    // Only trigger horizontal swipe when clearly horizontal (prevents vertical scroll hijack)
+    if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
     }
   };
 
@@ -76,7 +121,7 @@ export function TeamSection() {
               <div className="absolute h-[420px] w-[1160px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/18" />
               <div className="absolute h-[310px] w-[920px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/22" />
               <div className="absolute h-[210px] w-[680px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/28" />
-              <div className="absolute h-[130px] w-[440px] rounded-full bg-brand-blue/45 blur-3xl" />
+              <div className="absolute h-[130px] w-[440px] rounded-full bg-brand-blue/35" />
             </div>
 
             {/* Desktop 3-Zone Asymmetric Grid: [Left: EXPERTISE + 1 Thumb] | [Center: Big Portrait] | [Right: Bio + 3 Thumbs] */}
@@ -114,22 +159,22 @@ export function TeamSection() {
                 </button>
               </div>
 
-              {/* ZONE 2 (Center-Left, 4 cols on lg): Tall Swipeable Featured Portrait */}
+              {/* ZONE 2 (Center-Left, 4 cols on lg): Tall Touch-Swipeable Featured Portrait */}
               <div className="lg:col-span-4">
-                <div className="relative mx-auto aspect-[3/4] w-full max-w-[360px] overflow-hidden rounded-[24px] border border-white/15 bg-brand-deep shadow-2xl lg:aspect-auto lg:h-full lg:min-h-[520px] lg:max-w-none xl:min-h-[560px]">
+                <div
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                  className="relative mx-auto aspect-[3/4] w-full max-w-[360px] overflow-hidden rounded-[24px] border border-white/15 bg-brand-deep shadow-2xl touch-pan-y lg:aspect-auto lg:h-full lg:min-h-[520px] lg:max-w-none xl:min-h-[560px]"
+                >
                   <AnimatePresence mode="wait" custom={direction}>
                     <motion.div
                       key={activeMember.id}
                       custom={direction}
-                      drag="x"
-                      dragConstraints={{ left: 0, right: 0 }}
-                      dragElastic={0.18}
-                      onDragEnd={handleSwipeEnd}
                       initial={{ opacity: 0, x: direction * 28, scale: 0.98 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={{ opacity: 0, x: direction * -28, scale: 0.98 }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 cursor-grab active:cursor-grabbing select-none touch-pan-y"
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0 select-none"
                     >
                       <Image
                         src={activeMember.photo}
@@ -144,8 +189,8 @@ export function TeamSection() {
                 </div>
               </div>
 
-              {/* ZONE 3 (Right, 6 cols on lg): Bio + CTA + Arrows on Top, 3 Thumbnails on Bottom */}
-              <div className="flex flex-col justify-between gap-8 lg:col-span-6 lg:pt-4">
+              {/* ZONE 3 (Right, 6 cols on lg): Bio + CTA + Arrows on Top, Thumbnails on Bottom */}
+              <div className="flex flex-col justify-between gap-7 lg:col-span-6 lg:gap-8 lg:pt-4">
                 <div className="space-y-6">
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -153,7 +198,7 @@ export function TeamSection() {
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.28 }}
+                      transition={{ duration: 0.26 }}
                     >
                       <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue sm:text-sm">
                         {activeMember.role}
@@ -184,7 +229,7 @@ export function TeamSection() {
                         type="button"
                         onClick={handlePrev}
                         aria-label="Previous team member"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white backdrop-blur-md transition-all hover:border-brand-blue hover:bg-brand-blue active:scale-95 cursor-pointer"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-all hover:border-brand-blue hover:bg-brand-blue active:scale-95 cursor-pointer"
                       >
                         <ChevronLeft className="h-5 w-5" />
                       </button>
@@ -192,7 +237,7 @@ export function TeamSection() {
                         type="button"
                         onClick={handleNext}
                         aria-label="Next team member"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-brand-blue text-white shadow-[0_6px_20px_rgba(22,119,255,0.4)] transition-all hover:bg-brand-blue/90 active:scale-95 cursor-pointer"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-brand-blue text-white shadow-[0_6px_20px_rgba(22,119,255,0.4)] transition-all hover:bg-brand-blue/90 active:scale-95 cursor-pointer"
                       >
                         <ChevronRight className="h-5 w-5" />
                       </button>
@@ -200,12 +245,12 @@ export function TeamSection() {
                   </div>
                 </div>
 
-                {/* Desktop: 3 Bottom-Right Thumbnails (Swipeable & Clickable) */}
+                {/* Desktop: 3 Bottom-Right Thumbnails (Mouse-Draggable & Clickable) */}
                 <motion.div
                   drag="x"
                   dragConstraints={{ left: 0, right: 0 }}
                   dragElastic={0.14}
-                  onDragEnd={handleSwipeEnd}
+                  onDragEnd={handleDesktopDragEnd}
                   className="hidden cursor-grab active:cursor-grabbing grid-cols-3 gap-5 select-none lg:grid"
                 >
                   {rightMemberIndices.map((memberIdx) => {
@@ -239,13 +284,10 @@ export function TeamSection() {
                   })}
                 </motion.div>
 
-                {/* Mobile & Tablet: Swipeable 5-Thumb Strip */}
-                <motion.div
-                  drag="x"
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.16}
-                  onDragEnd={handleSwipeEnd}
-                  className="flex cursor-grab active:cursor-grabbing gap-3 overflow-x-auto pb-1 select-none touch-pan-y lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                {/* Mobile & Tablet: Native Silky Horizontal Snap Slider (no drag conflict!) */}
+                <div
+                  ref={mobileSliderRef}
+                  className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 scroll-smooth lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                   {team.map((member, index) => {
                     const isActive = index === selectedIndex;
@@ -253,14 +295,13 @@ export function TeamSection() {
                       <button
                         key={member.id}
                         type="button"
-                        onClick={() => {
-                          if (didDragRef.current) return;
-                          goToMember(index, index >= selectedIndex ? 1 : -1);
-                        }}
-                        className={`group relative aspect-[3/4] w-[36%] shrink-0 overflow-hidden rounded-2xl border bg-brand-deep transition-all sm:w-[22%] cursor-pointer ${
+                        onClick={() =>
+                          goToMember(index, index >= selectedIndex ? 1 : -1)
+                        }
+                        className={`relative aspect-[3/4] w-[34%] shrink-0 snap-center overflow-hidden rounded-2xl border bg-brand-deep transition-all duration-200 sm:w-[22%] cursor-pointer ${
                           isActive
-                            ? "border-brand-blue ring-2 ring-brand-blue/75 opacity-100"
-                            : "border-white/10 opacity-65 hover:opacity-100"
+                            ? "border-brand-blue ring-2 ring-brand-blue/80 opacity-100"
+                            : "border-white/10 opacity-65"
                         }`}
                       >
                         <Image
@@ -271,15 +312,15 @@ export function TeamSection() {
                           draggable={false}
                           className="pointer-events-none object-cover"
                         />
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-4 text-left">
-                          <p className="truncate text-[11px] font-semibold text-white">
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2.5 pb-2 pt-5 text-left">
+                          <p className="truncate text-xs font-semibold text-white">
                             {member.name.split(" ")[0]}
                           </p>
                         </div>
                       </button>
                     );
                   })}
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
