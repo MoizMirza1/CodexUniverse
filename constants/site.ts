@@ -6,6 +6,25 @@ export const BRAND_COLORS = {
   pureWhite: "#FEFEFE",
 } as const;
 
+/**
+ * Meta Business Suite / WhatsApp Business config.
+ * Replace `phoneNumber` with your WhatsApp Business number in international
+ * format WITHOUT '+' or spaces (e.g. "923001234567").
+ */
+export const WHATSAPP_CONFIG = {
+  phoneNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923001234567",
+  displayName: "Codex Universe",
+  statusText: "Typically replies within minutes",
+  welcomeMessage:
+    "Hi there! 👋 Welcome to Codex Universe. Tell us about your website, mobile app, or UI/UX project — we'll reply directly on WhatsApp.",
+  quickReplies: [
+    "Build a Next.js Website",
+    "Mobile App Development",
+    "Figma UI/UX Design",
+    "AI & Workflow Automation",
+  ],
+} as const;
+
 export const SITE_CONFIG: SiteConfig = {
   name: "Codex Universe",
   tagline: "Digital Agency & Software Studio",
