@@ -43,18 +43,6 @@ export function ProjectsSection() {
       id="projects"
       className="section-padding relative overflow-x-clip bg-brand-black"
     >
-      {/* 5 Concentric Translucent Electric Blue Pill-Rings radiating from right (exact Figma 1083:95) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[240px] top-8 hidden h-[680px] w-[1120px] items-center justify-center md:flex"
-      >
-        <div className="absolute h-[660px] w-[1100px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/15" />
-        <div className="absolute h-[510px] w-[900px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/18" />
-        <div className="absolute h-[370px] w-[710px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/22" />
-        <div className="absolute h-[240px] w-[540px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/28" />
-        <div className="absolute h-[126px] w-[380px] rounded-full bg-brand-blue/45" />
-      </div>
-
       <Container className="relative z-10">
         <FadeUp>
           <h2 className="text-3xl font-bold uppercase leading-[1.04] tracking-tight sm:text-5xl md:text-7xl lg:text-[84px]">
@@ -103,9 +91,25 @@ export function ProjectsSection() {
             })}
           </div>
 
-          <PillButton href="/projects" variant="white" size="md">
-            View Our Projects
-          </PillButton>
+          <div className="relative inline-flex items-center justify-center">
+            {/* 5 Concentric Electric Blue Pill-Rings anchored dead-center behind View Our Projects */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-[38%] -translate-y-1/2 items-center justify-center md:flex"
+            >
+              <div className="absolute h-[620px] w-[1080px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/14" />
+              <div className="absolute h-[480px] w-[880px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/18" />
+              <div className="absolute h-[350px] w-[700px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/22" />
+              <div className="absolute h-[230px] w-[530px] rounded-full bg-gradient-to-b from-brand-blue/0 to-brand-blue/28" />
+              <div className="absolute h-[116px] w-[390px] rounded-full bg-brand-blue/45" />
+            </div>
+
+            <div className="relative z-10">
+              <PillButton href="/projects" variant="white" size="md">
+                View Our Projects
+              </PillButton>
+            </div>
+          </div>
         </FadeUp>
 
         {/* 3-Card Overlapping Horizontal Fanned Deck (Exact Figma Cascade) */}
