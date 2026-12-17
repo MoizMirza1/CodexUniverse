@@ -22,7 +22,7 @@ export function HeroSection() {
       />
 
       <Container className="relative z-10">
-        <div className="mx-auto max-w-5xl text-center">
+        <div className="mx-auto max-w-6xl text-center">
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
