@@ -45,15 +45,27 @@ export default function ProjectsPage() {
                     alt={project.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#151513]" />
                   <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-brand-black/75 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md">
                     {project.badge}
                   </span>
-                  <span className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-black shadow-lg transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} live demo`}
+                      className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-black shadow-lg transition-transform duration-300 hover:scale-105 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <span className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-black shadow-lg transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  )}
                 </div>
 
                 <div className="p-6 sm:p-8">
@@ -66,7 +78,20 @@ export default function ProjectsPage() {
                   <p className="mt-3 text-[15px] leading-relaxed text-white/75">
                     {project.description}
                   </p>
-                  <div className="mt-6">
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-brand-white pl-4 pr-1.5 py-1.5 text-xs font-medium text-brand-black shadow-[0_0_24px_rgba(255,255,255,0.12)] transition-all hover:bg-brand-white/95 hover:shadow-[0_0_28px_rgba(22,119,255,0.28)]"
+                      >
+                        <span>Live Preview</span>
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-blue text-white">
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </span>
+                      </a>
+                    )}
                     <PillButton href="/contact" variant="outline-dark" size="sm">
                       Build Something Similar
                     </PillButton>

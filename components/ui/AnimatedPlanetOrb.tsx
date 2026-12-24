@@ -15,6 +15,50 @@ export function AnimatedPlanetOrb({
 }: AnimatedPlanetOrbProps) {
   const isHero = variant === "hero";
 
+  if (isHero) {
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none relative w-full select-none",
+          "h-[220px] sm:h-[290px] md:h-[350px] lg:h-[400px] xl:h-[440px]",
+          className
+        )}
+      >
+        {/* Soft white-ice atmospheric glow tightly hugging the top arc of the planet (unclipped) */}
+        <motion.div
+          animate={{
+            scale: [1, 1.02, 1],
+            opacity: [0.85, 0.98, 0.85],
+          }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -top-16 left-1/2 h-[320px] w-[104%] max-w-[1520px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_68%,rgba(255,255,255,0.44)_0%,rgba(219,234,254,0.2)_26%,rgba(22,119,255,0.1)_46%,transparent_64%)] will-change-transform sm:-top-20 sm:h-[400px] lg:-top-24 lg:h-[470px]"
+        />
+
+        {/* Unclipped top so the PNG's baked-in outer glow never gets sliced into a horizontal line */}
+        <motion.div
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-6 left-1/2 w-[158%] min-w-[580px] max-w-[1720px] -translate-x-1/2 will-change-transform sm:-top-8 sm:w-[132%] md:-top-10 md:w-[120%] lg:-top-12 lg:w-[110%] xl:-top-14 xl:w-[106%]"
+        >
+          <Image
+            src="/images/hero/hero-planet.png"
+            alt=""
+            width={1728}
+            height={1520}
+            priority
+            sizes="(max-width: 768px) 158vw, 110vw"
+            className="h-auto w-full select-none object-contain"
+          />
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"

@@ -1,7 +1,12 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { PillButton } from "@/components/ui/PillButton";
 import { FadeUp } from "@/components/ui/MotionPrimitives";
@@ -9,6 +14,9 @@ import { SITE_CONFIG } from "@/constants/site";
 
 export function ProcessSection() {
   const listRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = SITE_CONFIG.processSteps.length;
+
   const { scrollYProgress } = useScroll({
     target: listRef,
     offset: ["start 75%", "end 65%"],
@@ -17,6 +25,11 @@ export function ProcessSection() {
     stiffness: 120,
     damping: 26,
     mass: 0.25,
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const nextIndex = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
+    setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
   });
 
   return (
@@ -62,27 +75,34 @@ export function ProcessSection() {
               </div>
 
               <div className="divide-y divide-brand-black/10 border-t border-brand-black/10 sm:pl-8">
-                {SITE_CONFIG.processSteps.map((step, index) => (
-                  <FadeUp
-                    key={step.number}
-                    delay={index * 0.08}
-                    className="group grid gap-4 py-8 transition-colors sm:grid-cols-12 sm:items-start sm:gap-8"
-                  >
-                    <div className="sm:col-span-3">
-                      <span className="text-4xl font-bold tracking-tight text-brand-black/20 transition-colors duration-300 group-hover:text-brand-blue sm:text-5xl lg:text-6xl">
-                        {step.number}
-                      </span>
-                    </div>
-                    <div className="sm:col-span-9">
-                      <h3 className="text-xl font-bold text-brand-black sm:text-2xl">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-brand-black/75 sm:text-base">
-                        {step.description}
-                      </p>
-                    </div>
-                  </FadeUp>
-                ))}
+                {SITE_CONFIG.processSteps.map((step, index) => {
+                  const isActive = index === activeIndex;
+                  return (
+                    <FadeUp
+                      key={step.number}
+                      delay={index * 0.08}
+                      className="grid gap-4 py-8 transition-colors sm:grid-cols-12 sm:items-start sm:gap-8"
+                    >
+                      <div className="sm:col-span-3">
+                        <span
+                          className={`text-4xl font-bold tracking-tight transition-colors duration-300 sm:text-5xl lg:text-6xl ${
+                            isActive ? "text-brand-blue" : "text-brand-black/20"
+                          }`}
+                        >
+                          {step.number}
+                        </span>
+                      </div>
+                      <div className="sm:col-span-9">
+                        <h3 className="text-xl font-bold text-brand-black sm:text-2xl">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-brand-black/75 sm:text-base">
+                          {step.description}
+                        </p>
+                      </div>
+                    </FadeUp>
+                  );
+                })}
               </div>
             </div>
 

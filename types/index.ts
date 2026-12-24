@@ -30,6 +30,7 @@ export interface ProjectItem {
   image: string;
   secondaryImage: string;
   tertiaryImage: string;
+  liveUrl?: string;
 }
 
 export interface TeamMember {

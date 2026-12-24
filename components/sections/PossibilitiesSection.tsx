@@ -87,17 +87,23 @@ const outerRingIcons = [
   "/images/bento/icon-hubspot.png",
   "/images/bento/icon-gmail.png",
   "/images/bento/icon-intercom.png",
+  "/images/bento/tech-1.png",
+  "/images/bento/tech-5.png",
+  "/images/bento/tech-7.png",
+  "/images/bento/tech-8.png",
 ];
 
 const innerRingIcons = [
-  "/images/bento/tech-2.png",
-  "/images/bento/icon-slack.png",
   "/images/bento/icon-intercom.png",
+  "/images/bento/tech-2.png",
   "/images/bento/tech-3.png",
-  "/images/bento/tech-1.png",
-  "/images/bento/tech-6.png",
-  "/images/bento/tech-7.png",
+  "/images/bento/icon-slack.png",
   "/images/bento/tech-4.png",
+  "/images/bento/tech-6.png",
+  "/images/bento/icon-hubspot.png",
+  "/images/bento/tech-1.png",
+  "/images/bento/icon-gmail.png",
+  "/images/bento/tech-5.png",
 ];
 
 function CursorPointerSvg() {
@@ -228,25 +234,34 @@ export function PossibilitiesSection() {
           <div className="grid gap-5 md:grid-cols-2">
             {/* Left Card: Design That Makes Sense */}
             <FadeUp delay={0.1}>
-              <div className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#171715] p-7 transition-colors duration-300 hover:border-brand-blue/45 sm:min-h-[420px] sm:p-9">
-                {/* Top rim highlight & centered Electric Blue radial glow */}
-                <div className="pointer-events-none absolute inset-x-12 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent" />
-                <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-blue/35 blur-[85px]" />
+              <div className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#171715] p-7 transition-colors duration-300 hover:border-brand-blue/45 sm:min-h-[460px] sm:p-10">
+                {/* Top rim highlight & Symmetric Blue Radial Glow (centered behind wireframe, zero hard edges) */}
+                <div className="pointer-events-none absolute inset-x-12 top-0 z-10 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_68%_at_50%_34%,rgba(22,119,255,0.42)_0%,rgba(22,119,255,0.22)_38%,rgba(22,119,255,0.06)_64%,transparent_84%)]"
+                />
 
                 {/* Interactive Figma Canvas Frame + Live Multiplayer Cursors + 3D Avatars */}
-                <div className="relative z-10 flex h-52 items-center justify-center sm:h-56">
+                <div className="relative z-10 flex h-56 items-center justify-center sm:h-60">
                   {/* Figma Selection Box with 4 corner resize handles */}
-                  <div className="relative h-40 w-[78%] max-w-[340px] border border-sky-400/55 bg-white/[0.02] p-3.5 backdrop-blur-[2px]">
+                  <div className="relative h-44 w-[76%] max-w-[380px] border border-sky-400/60 bg-white/[0.03] p-3.5 backdrop-blur-[2px] sm:h-48 sm:p-4">
                     {/* 4 Corner Handles */}
-                    <span className="absolute -left-1.5 -top-1.5 h-2.5 w-2.5 border border-sky-300 bg-sky-200" />
-                    <span className="absolute -right-1.5 -top-1.5 h-2.5 w-2.5 border border-sky-300 bg-sky-200" />
-                    <span className="absolute -bottom-1.5 -left-1.5 h-2.5 w-2.5 border border-sky-300 bg-sky-200" />
-                    <span className="absolute -bottom-1.5 -right-1.5 h-2.5 w-2.5 border border-sky-300 bg-sky-200" />
+                    <span className="absolute -left-1.5 -top-1.5 h-3 w-3 border border-sky-300 bg-sky-200" />
+                    <span className="absolute -right-1.5 -top-1.5 h-3 w-3 border border-sky-300 bg-sky-200" />
+                    <span className="absolute -bottom-1.5 -left-1.5 h-3 w-3 border border-sky-300 bg-sky-200" />
+                    <span className="absolute -bottom-1.5 -right-1.5 h-3 w-3 border border-sky-300 bg-sky-200" />
 
-                    {/* Subtle Inner Wireframe Blocks */}
-                    <div className="grid h-full grid-cols-12 gap-2.5">
-                      <div className="col-span-7 rounded-lg bg-white/[0.04]" />
-                      <div className="col-span-5 rounded-lg bg-white/[0.04]" />
+                    {/* Subtle Inner Wireframe Blocks (top bar + 2 content blocks) */}
+                    <div className="flex h-full flex-col gap-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="h-5 w-3/4 rounded-full bg-white/[0.06]" />
+                        <div className="h-5 w-5 rounded-full bg-white/[0.06]" />
+                      </div>
+                      <div className="grid flex-1 grid-cols-12 gap-3">
+                        <div className="col-span-7 rounded-xl bg-white/[0.06]" />
+                        <div className="col-span-5 rounded-xl bg-white/[0.06]" />
+                      </div>
                     </div>
 
                     {/* Animated Cursor 1: Mark Jeffery (Amber) */}
@@ -260,10 +275,10 @@ export function PossibilitiesSection() {
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="absolute left-8 top-12 z-20 will-change-transform"
+                      className="absolute left-8 top-14 z-20 will-change-transform"
                     >
                       <CursorPointerSvg />
-                      <span className="ml-2 -mt-1 inline-block rounded-full bg-[#FBBF24] px-3 py-1 text-[10px] font-semibold text-brand-black shadow-lg">
+                      <span className="ml-2 -mt-1 inline-block rounded-full bg-[#FBBF24] px-3.5 py-1 text-[11px] font-semibold text-brand-black shadow-lg">
                         Mark Jeffery
                       </span>
                     </motion.div>
@@ -280,10 +295,10 @@ export function PossibilitiesSection() {
                         ease: "easeInOut",
                         delay: 0.6,
                       }}
-                      className="absolute bottom-2 right-4 z-20 will-change-transform"
+                      className="absolute -bottom-3 right-3 z-20 will-change-transform"
                     >
                       <CursorPointerSvg />
-                      <span className="ml-2 -mt-1 inline-block rounded-full bg-[#9333EA] px-3 py-1 text-[10px] font-semibold text-white shadow-lg">
+                      <span className="ml-2 -mt-1 inline-block rounded-full bg-[#9333EA] px-3.5 py-1 text-[11px] font-semibold text-white shadow-lg">
                         Alexa Johnson
                       </span>
                     </motion.div>
@@ -297,14 +312,14 @@ export function PossibilitiesSection() {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="absolute right-0 top-2 z-20 h-12 w-12 overflow-hidden rounded-full border-2 border-purple-300/40 bg-[#9B5DE5] shadow-xl sm:-right-2 sm:top-3 sm:h-16 sm:w-16 md:h-20 md:w-20"
+                    className="absolute -right-2 top-3 z-20 h-16 w-16 overflow-hidden rounded-full border-2 border-purple-300/40 bg-[#9B5DE5] shadow-xl sm:-right-4 sm:top-4 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
                   >
                     <Image
                       src="/images/bento/avatar-1.png"
                       alt="Designer avatar"
-                      width={80}
-                      height={80}
-                      sizes="80px"
+                      width={96}
+                      height={96}
+                      sizes="96px"
                       className="h-full w-full object-cover"
                     />
                   </motion.div>
@@ -316,25 +331,25 @@ export function PossibilitiesSection() {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="absolute -right-1 top-12 z-20 h-12 w-12 overflow-hidden rounded-full border-2 border-amber-200/40 bg-[#F9C784] shadow-xl sm:-right-5 sm:top-16 sm:h-16 sm:w-16 md:h-20 md:w-20"
+                    className="absolute -right-4 top-16 z-20 h-16 w-16 overflow-hidden rounded-full border-2 border-amber-200/40 bg-[#F9C784] shadow-xl sm:-right-8 sm:top-20 sm:h-20 sm:w-20 lg:-right-10 lg:h-24 lg:w-24"
                   >
                     <Image
                       src="/images/bento/avatar-2.png"
                       alt="Product designer avatar"
-                      width={80}
-                      height={80}
-                      sizes="80px"
+                      width={96}
+                      height={96}
+                      sizes="96px"
                       className="h-full w-full object-cover"
                     />
                   </motion.div>
                 </div>
 
                 {/* Bottom Copy */}
-                <div className="relative z-10 mt-4">
-                  <h3 className="text-xl font-bold text-white sm:text-2xl">
+                <div className="relative z-10 mt-6">
+                  <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[32px]">
                     Design That Makes Sense
                   </h3>
-                  <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-white/75 sm:text-base">
+                  <p className="mt-3 max-w-lg text-base font-light leading-[1.48] text-white/80 sm:text-lg lg:text-[19px]">
                     We create intuitive UI/UX experiences that combine
                     thoughtful design, seamless interactions, and user-focused
                     functionality.
@@ -345,12 +360,24 @@ export function PossibilitiesSection() {
 
             {/* Right Card: Intelligence Through Automation */}
             <FadeUp delay={0.16}>
-              <div className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#171715] p-7 transition-colors duration-300 hover:border-brand-blue/45 sm:min-h-[420px] sm:p-9">
-                {/* Bottom-right Electric Blue glow */}
-                <div className="pointer-events-none absolute -bottom-16 right-0 h-72 w-80 rounded-full bg-brand-blue/40 blur-[90px]" />
+              <div className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#171715] p-7 transition-colors duration-300 hover:border-brand-blue/45 sm:min-h-[460px] sm:p-10">
+                {/* Figma Blue Eclipse Glow (bottom-center wash with small dark margin on left) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-12 left-1/2 w-[135%] max-w-[880px] -translate-x-[44%] opacity-90 select-none"
+                >
+                  <Image
+                    src="/images/bento/bento-eclipse.png"
+                    alt=""
+                    width={773}
+                    height={486}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="h-auto w-full object-contain"
+                  />
+                </div>
 
                 {/* App Icons + Tilted 3-Layer Stacked CRM Notification Deck */}
-                <div className="relative z-10 flex min-h-[200px] flex-col justify-center gap-5 sm:h-56 sm:flex-row sm:items-center sm:gap-4">
+                <div className="relative z-10 flex min-h-[210px] flex-col justify-center gap-5 sm:h-60 sm:flex-row sm:items-center sm:gap-4">
                   {/* Row of 4 App Squircle Icons */}
                   <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                     {automationIcons.map((item, idx) => (
@@ -362,15 +389,15 @@ export function PossibilitiesSection() {
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
-                        className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#232320] p-2 shadow-lg sm:h-14 sm:w-14 sm:p-2.5"
+                        className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#232320] p-2.5 shadow-lg sm:h-14 sm:w-14 lg:h-16 lg:w-16 lg:p-3"
                       >
                         <Image
                           src={item.src}
                           alt={item.alt}
-                          width={32}
-                          height={32}
-                          sizes="32px"
-                          className="h-6 w-6 object-contain sm:h-7 sm:w-7"
+                          width={36}
+                          height={36}
+                          sizes="36px"
+                          className="h-7 w-7 object-contain sm:h-8 sm:w-8 lg:h-9 lg:w-9"
                         />
                       </motion.div>
                     ))}
@@ -401,12 +428,12 @@ export function PossibilitiesSection() {
                       }
                     }}
                     title="Click or swipe to switch"
-                    className="relative w-full shrink-0 cursor-pointer select-none touch-pan-y sm:-mr-16 sm:ml-auto sm:w-[300px] sm:-rotate-[6deg]"
+                    className="relative w-full shrink-0 cursor-pointer select-none touch-pan-y sm:-mr-20 sm:ml-auto sm:w-[340px] sm:-rotate-[5deg] lg:-mr-24 lg:w-[380px]"
                   >
                     {/* Back layer 2 */}
-                    <div className="pointer-events-none absolute -top-3.5 left-4 right-0 h-16 rounded-2xl border border-white/[0.06] bg-[#21211e]/70" />
+                    <div className="pointer-events-none absolute -top-4 left-5 right-0 h-20 rounded-2xl border border-white/[0.08] bg-[#21211e]/75" />
                     {/* Back layer 1 */}
-                    <div className="pointer-events-none absolute -top-1.5 left-2 right-0 h-16 rounded-2xl border border-white/[0.08] bg-[#262623]/85" />
+                    <div className="pointer-events-none absolute -top-2 left-2.5 right-0 h-20 rounded-2xl border border-white/[0.1] bg-[#262623]/88" />
                     {/* Front Active Notification Card */}
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -415,21 +442,21 @@ export function PossibilitiesSection() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, x: -36, scale: 0.94 }}
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                        className="relative flex items-center gap-3 rounded-2xl border border-white/15 bg-[#2d2d29]/95 px-3.5 py-3.5 shadow-2xl backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-4"
+                        className="relative flex items-center gap-3.5 rounded-2xl border border-white/15 bg-[#2d2d29]/95 px-4 py-4 shadow-2xl backdrop-blur-md sm:gap-4 sm:px-5 sm:py-5"
                       >
                         <Image
                           src={activeCrm.avatar}
                           alt={activeCrm.name}
-                          width={42}
-                          height={42}
-                          sizes="42px"
-                          className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-cover sm:h-10 sm:w-10"
+                          width={56}
+                          height={56}
+                          sizes="56px"
+                          className="h-11 w-11 shrink-0 rounded-full border border-white/20 object-cover sm:h-13 sm:w-13 lg:h-14 lg:w-14"
                         />
                         <div className="min-w-0">
-                          <p className="text-xs font-medium text-white/65">
+                          <p className="text-xs font-medium text-white/65 sm:text-sm">
                             {activeCrm.name}
                           </p>
-                          <p className="truncate text-xs font-semibold text-white sm:text-sm">
+                          <p className="truncate text-sm font-semibold text-white sm:text-base lg:text-lg">
                             {activeCrm.message}
                           </p>
                         </div>
@@ -439,11 +466,11 @@ export function PossibilitiesSection() {
                 </div>
 
                 {/* Bottom Copy */}
-                <div className="relative z-10 mt-6 sm:mt-4">
-                  <h3 className="text-xl font-bold text-white sm:text-2xl">
+                <div className="relative z-10 mt-6">
+                  <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[32px]">
                     Intelligence Through Automation
                   </h3>
-                  <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-white/75 sm:text-base">
+                  <p className="mt-3 max-w-lg text-base font-light leading-[1.48] text-white/80 sm:text-lg lg:text-[19px]">
                     We streamline complex operations using AI agents, smart
                     integrations, and automated pipelines that save hours every
                     single day.
@@ -455,82 +482,97 @@ export function PossibilitiesSection() {
 
           {/* Row 3: Full-width Dark Card — Rotating Concentric Orbital Wheel + Tilted Integration Card */}
           <FadeUp delay={0.2}>
-            <div className="relative grid min-h-[340px] overflow-hidden rounded-3xl border border-white/10 bg-[#171715] transition-colors duration-300 hover:border-brand-blue/40 sm:min-h-[380px] lg:grid-cols-12">
-              {/* Top subtle highlight & bottom-right Electric Blue glow */}
-              <div className="pointer-events-none absolute inset-x-24 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-              <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-[480px] rounded-full bg-brand-blue/35 blur-[100px]" />
-
-              {/* Left: Large Dense Rotating Dual Concentric Orbital Wheel (12 outer + 8 inner) */}
-              <div className="relative h-[280px] overflow-hidden sm:h-[340px] lg:col-span-5 lg:h-auto lg:min-h-[400px]">
-                {/* Outer Ring (12 large squircle tiles rotating clockwise) */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{
-                    duration: 54,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="absolute -bottom-44 -left-36 h-[480px] w-[480px] will-change-transform sm:-bottom-52 sm:-left-36 sm:h-[580px] sm:w-[580px] lg:-bottom-56 lg:-left-36 lg:h-[640px] lg:w-[640px]"
-                >
-                  {outerRingIcons.map((src, i) => {
-                    const angle = (i / outerRingIcons.length) * 360;
-                    return (
-                      <div
-                        key={`outer-${i}`}
-                        style={{
-                          transform: `rotate(${angle}deg) translate(250px) rotate(-${angle}deg)`,
-                        }}
-                        className="absolute left-1/2 top-1/2 -ml-8 -mt-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[#232320] p-3 shadow-xl sm:-ml-9 sm:-mt-9 sm:h-[74px] sm:w-[74px]"
-                      >
-                        <Image
-                          src={src}
-                          alt={`Tech ${i + 1}`}
-                          width={38}
-                          height={38}
-                          sizes="38px"
-                          className="h-8 w-8 object-contain sm:h-9 sm:w-9"
-                        />
-                      </div>
-                    );
-                  })}
-                </motion.div>
-
-                {/* Inner Ring (8 squircle tiles rotating counter-clockwise) */}
-                <motion.div
-                  animate={{ rotate: -360 }}
-                  transition={{
-                    duration: 38,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="absolute -bottom-28 -left-24 h-[320px] w-[320px] will-change-transform sm:-bottom-32 sm:-left-20 sm:h-[360px] sm:w-[360px] lg:-bottom-36 lg:-left-20 lg:h-[390px] lg:w-[390px]"
-                >
-                  {innerRingIcons.map((src, i) => {
-                    const angle = (i / innerRingIcons.length) * 360;
-                    return (
-                      <div
-                        key={`inner-${i}`}
-                        style={{
-                          transform: `rotate(${angle}deg) translate(152px) rotate(-${angle}deg)`,
-                        }}
-                        className="absolute left-1/2 top-1/2 -ml-7 -mt-7 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#272724] p-2.5 shadow-lg sm:-ml-8 sm:-mt-8 sm:h-16 sm:w-16"
-                      >
-                        <Image
-                          src={src}
-                          alt={`Inner tech ${i + 1}`}
-                          width={34}
-                          height={34}
-                          sizes="34px"
-                          className="h-7 w-7 object-contain sm:h-8 sm:w-8"
-                        />
-                      </div>
-                    );
-                  })}
-                </motion.div>
+            <div className="relative grid min-h-[380px] overflow-hidden rounded-3xl border border-white/10 bg-[#171715] transition-colors duration-300 hover:border-brand-blue/40 sm:min-h-[420px] lg:min-h-[460px] lg:grid-cols-12">
+              {/* Top subtle highlight & Figma Blue Eclipse bottom-right glow */}
+              <div className="pointer-events-none absolute inset-x-24 top-0 z-10 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -right-12 w-[780px] max-w-full opacity-80 select-none"
+              >
+                <Image
+                  src="/images/bento/bento-eclipse.png"
+                  alt=""
+                  width={773}
+                  height={486}
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  className="h-auto w-full object-contain"
+                />
               </div>
 
-              {/* Right: Tilted "New integration" Floating Pill + Copy */}
-              <div className="relative z-10 flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:py-10 lg:pl-4 lg:pr-12">
+              {/* Left: Large Bold Concentric Dual Orbital Wheel (Figma 1-to-1 scale) */}
+              <div className="relative h-[300px] overflow-hidden sm:h-[360px] lg:col-span-5 lg:h-auto lg:min-h-[460px]">
+                {/* Single Shared Concentric Pivot anchored near bottom-left */}
+                <div className="pointer-events-none absolute -bottom-2 left-8 h-0 w-0 scale-[0.68] sm:-bottom-2 sm:left-12 sm:scale-[0.82] lg:bottom-0 lg:left-14 lg:scale-100">
+                  {/* Outer Ring (16 large radially-tilted tiles rotating clockwise) */}
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{
+                      duration: 62,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    className="absolute left-0 top-0 h-0 w-0 will-change-transform"
+                  >
+                    {outerRingIcons.map((src, i) => {
+                      const angle = (i / outerRingIcons.length) * 360;
+                      return (
+                        <div
+                          key={`outer-${i}`}
+                          style={{
+                            transform: `rotate(${angle}deg) translateY(-355px)`,
+                          }}
+                          className="absolute left-0 top-0 -ml-[51px] -mt-[51px] flex h-[102px] w-[102px] items-center justify-center rounded-[22px] border border-white/[0.08] bg-[#242422] p-4 shadow-[0_14px_32px_rgba(0,0,0,0.48)]"
+                        >
+                          <Image
+                            src={src}
+                            alt={`Tech ${i + 1}`}
+                            width={56}
+                            height={56}
+                            sizes="56px"
+                            className="h-14 w-14 object-contain"
+                          />
+                        </div>
+                      );
+                    })}
+                  </motion.div>
+
+                  {/* Inner Ring (10 large radially-tilted tiles rotating counter-clockwise) */}
+                  <motion.div
+                    animate={{ rotate: -360 }}
+                    transition={{
+                      duration: 44,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    className="absolute left-0 top-0 h-0 w-0 will-change-transform"
+                  >
+                    {innerRingIcons.map((src, i) => {
+                      const angle = (i / innerRingIcons.length) * 360;
+                      return (
+                        <div
+                          key={`inner-${i}`}
+                          style={{
+                            transform: `rotate(${angle}deg) translateY(-225px)`,
+                          }}
+                          className="absolute left-0 top-0 -ml-[48px] -mt-[48px] flex h-[96px] w-[96px] items-center justify-center rounded-[20px] border border-white/[0.08] bg-[#262624] p-4 shadow-[0_12px_28px_rgba(0,0,0,0.42)]"
+                        >
+                          <Image
+                            src={src}
+                            alt={`Inner tech ${i + 1}`}
+                            width={52}
+                            height={52}
+                            sizes="52px"
+                            className="h-[52px] w-[52px] object-contain"
+                          />
+                        </div>
+                      );
+                    })}
+                  </motion.div>
+                </div>
+              </div>
+
+              {/* Right: Tilted "New integration" Floating Pill + Large Copy */}
+              <div className="relative z-10 flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:py-12 lg:pb-14 lg:pl-2 lg:pr-12">
                 {/* Interactive Swipeable Stacked "New integration" Deck */}
                 <div
                   onMouseEnter={() => setIntPaused(true)}
@@ -557,11 +599,11 @@ export function PossibilitiesSection() {
                     }
                   }}
                   title="Click or swipe to switch"
-                  className="relative mb-8 max-w-full cursor-pointer select-none touch-pan-y sm:ml-auto sm:-mr-14 sm:-rotate-[5deg]"
+                  className="relative mb-10 max-w-full cursor-pointer select-none touch-pan-y sm:ml-auto sm:-mr-16 sm:-rotate-[4.5deg] lg:-mr-20"
                 >
                   {/* Subtle stacked back layers */}
-                  <div className="pointer-events-none absolute -top-3 left-4 right-2 h-16 rounded-2xl border border-white/[0.06] bg-[#22221f]/70" />
-                  <div className="pointer-events-none absolute -top-1.5 left-2 right-1 h-16 rounded-2xl border border-white/[0.08] bg-[#262623]/85" />
+                  <div className="pointer-events-none absolute -top-3.5 left-5 right-3 h-24 rounded-[22px] border border-white/[0.06] bg-[#22221f]/70" />
+                  <div className="pointer-events-none absolute -top-1.5 left-2.5 right-1.5 h-24 rounded-[22px] border border-white/[0.08] bg-[#262623]/85" />
 
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -570,30 +612,30 @@ export function PossibilitiesSection() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, x: -36, scale: 0.94 }}
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-[#2a2a27]/95 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:flex-nowrap sm:gap-3.5 sm:px-5 sm:py-4"
+                      className="relative flex flex-wrap items-center gap-4 rounded-[22px] border border-white/15 bg-[#2a2a27]/95 px-5 py-4 shadow-2xl backdrop-blur-md sm:flex-nowrap sm:gap-5 sm:px-6 sm:py-5 lg:px-7 lg:py-6"
                     >
-                      <div className="flex shrink-0 items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                         {activeIntegration.icons.map((src, idx) => (
                           <div
                             key={`${activeIntegration.id}-${idx}`}
-                            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm sm:h-11 sm:w-11 sm:p-2"
+                            className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white p-2 shadow-sm sm:h-16 sm:w-16 sm:p-2.5 lg:h-[70px] lg:w-[70px] lg:p-3"
                           >
                             <Image
                               src={src}
                               alt={`Integration ${idx + 1}`}
-                              width={26}
-                              height={26}
-                              sizes="26px"
-                              className="h-5 w-5 object-contain sm:h-6 sm:w-6"
+                              width={42}
+                              height={42}
+                              sizes="42px"
+                              className="h-7 w-7 object-contain sm:h-9 sm:w-9 lg:h-10 lg:w-10"
                             />
                           </div>
                         ))}
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-white">
+                      <div className="min-w-0 pr-4 sm:pr-8">
+                        <p className="text-base font-bold text-white sm:text-xl lg:text-[22px]">
                           {activeIntegration.title}
                         </p>
-                        <p className="text-xs text-white/70">
+                        <p className="mt-1 text-sm text-white/75 sm:text-base lg:text-[17px]">
                           {activeIntegration.subtitle}
                         </p>
                       </div>
@@ -602,10 +644,10 @@ export function PossibilitiesSection() {
                 </div>
 
                 <div className="mt-auto">
-                  <h3 className="text-xl font-bold text-white sm:text-2xl">
+                  <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[34px] xl:text-[38px]">
                     Technology Built for What&apos;s Next
                   </h3>
-                  <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-white/75 sm:text-base">
+                  <p className="mt-3.5 max-w-2xl text-base font-light leading-[1.48] text-white/80 sm:text-lg lg:text-[20px] xl:text-[22px]">
                     From the first concept to the final launch, we design and
                     develop web applications, mobile apps, and digital products
                     built around real business needs.
