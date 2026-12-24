@@ -151,59 +151,65 @@ export const SITE_CONFIG: SiteConfig = {
   ],
   projects: [
     {
-      id: "recruitiq",
-      tabLabel: "RecruitIQ",
+      id: "university-app",
+      tabLabel: "UniversityApp",
+      title: "UNIVERSITY APP",
+      badge: "EdTech & Admin Portal",
+      description:
+        "Comprehensive university management and admin dashboard featuring real-time student enrollment trends, course distribution analytics, faculty & department management, and academic workflows.",
+      image: "/images/projects/project-university-app.png",
+      secondaryImage: "/images/projects/project-youmovies.jpg",
+      tertiaryImage: "/images/projects/project-ai-job-hunter.png",
+      liveUrl: "https://university-app-plum.vercel.app/admin",
+    },
+    {
+      id: "youmovies",
+      tabLabel: "YouMovies",
+      title: "YOUMOVIES",
+      badge: "Streaming Platform",
+      description:
+        "Cinematic movie and series streaming web platform built with TMDB integration, 4K Ultra HD & Dolby Atmos metadata badges, genre discovery, and an immersive featured hero experience.",
+      image: "/images/projects/project-youmovies.jpg",
+      secondaryImage: "/images/projects/project-ai-job-hunter.png",
+      tertiaryImage: "/images/projects/project-kanban-board.jpg",
+      liveUrl:
+        "https://youmovie-frontend-git-master-moizmirza1s-projects.vercel.app/",
+    },
+    {
+      id: "ai-job-hunter",
+      tabLabel: "AI Job Hunter",
+      title: "AI JOB HUNTER",
+      badge: "AI & Mail Automation",
+      description:
+        "Autonomous career agent and Gmail OAuth mail automation platform that continuously monitors LinkedIn, Hacker News, and Remotive, matches verified roles, and dispatches tailored applications with safety guardrails.",
+      image: "/images/projects/project-ai-job-hunter.png",
+      secondaryImage: "/images/projects/project-kanban-board.jpg",
+      tertiaryImage: "/images/projects/project-university-app.png",
+      liveUrl: "https://mail-automation-sooty.vercel.app/",
+    },
+    {
+      id: "kanban-board",
+      tabLabel: "Kanban Board",
+      title: "KANBAN TASK BOARD",
+      badge: "Productivity & SaaS",
+      description:
+        "Modern glassmorphic drag-and-drop task management board built for agile teams to organize To Do, In Progress, and Done pipelines with instant task creation and smooth column workflows.",
+      image: "/images/projects/project-kanban-board.jpg",
+      secondaryImage: "/images/projects/project-university-app.png",
+      tertiaryImage: "/images/projects/project-youmovies.jpg",
+      liveUrl:
+        "https://task-management-board-kappa.vercel.app/board/otsxnYQGYoKNLNzZKyyC",
+    },
+    {
+      id: "jasco",
+      tabLabel: "JASCO",
       title: "JASCO",
       badge: "Digital Innovation",
       description:
         "JASCO delivers intelligent solutions by combining modern platforms, data-driven insights, and scalable technology to help businesses operate smarter and faster.",
       image: "/images/projects/project-1-jasco.png",
-      secondaryImage: "/images/projects/project-2-enterprise.png",
-      tertiaryImage: "/images/projects/project-3-dashboard.png",
-    },
-    {
-      id: "medicore",
-      tabLabel: "MediCore",
-      title: "MEDICORE",
-      badge: "Healthcare Tech",
-      description:
-        "Streamlined clinical workflow and patient portal built on Next.js with real-time scheduling, HIPAA-ready architecture, and automated triage.",
-      image: "/images/projects/project-2-enterprise.png",
-      secondaryImage: "/images/projects/project-3-dashboard.png",
-      tertiaryImage: "/images/projects/project-1-jasco.png",
-    },
-    {
-      id: "edunex",
-      tabLabel: "EduNex",
-      title: "EDUNEX",
-      badge: "EdTech Platform",
-      description:
-        "Interactive learning management platform with AI-assisted assessments, live classrooms, and cohort analytics for modern academies.",
-      image: "/images/projects/project-3-dashboard.png",
-      secondaryImage: "/images/projects/project-1-jasco.png",
-      tertiaryImage: "/images/projects/project-2-enterprise.png",
-    },
-    {
-      id: "datapulse",
-      tabLabel: "DataPulse",
-      title: "DATAPULSE",
-      badge: "Analytics & AI",
-      description:
-        "Unified telemetry and predictive revenue intelligence dashboard engineered with high-throughput pipelines and real-time visualization.",
-      image: "/images/projects/project-1-jasco.png",
-      secondaryImage: "/images/projects/project-3-dashboard.png",
-      tertiaryImage: "/images/projects/project-2-enterprise.png",
-    },
-    {
-      id: "finova",
-      tabLabel: "Finova",
-      title: "FINOVA",
-      badge: "Fintech Mobile",
-      description:
-        "Next-generation treasury and multi-currency expense app designed in Figma and engineered for instant settlement and zero friction.",
-      image: "/images/projects/project-2-enterprise.png",
-      secondaryImage: "/images/projects/project-1-jasco.png",
-      tertiaryImage: "/images/projects/project-3-dashboard.png",
+      secondaryImage: "/images/projects/project-university-app.png",
+      tertiaryImage: "/images/projects/project-youmovies.jpg",
     },
   ],
   team: [

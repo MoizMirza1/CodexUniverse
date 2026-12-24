@@ -18,81 +18,128 @@ export function CtaSection() {
     damping: 24,
     mass: 0.25,
   });
-  const orbRiseY = useTransform(smooth, [0, 1], [60, 0]);
+  const orbRiseY = useTransform(smooth, [0, 1], [18, 0]);
 
   return (
     <section id="contact" className="overflow-x-clip pb-20 pt-8 bg-brand-black">
-      <Container>
+      <Container size="wide">
         <FadeUp>
           <div
             ref={cardRef}
-            className="relative flex min-h-[430px] flex-col justify-center overflow-hidden rounded-[28px] border border-white/12 bg-[#141412] px-6 py-16 sm:min-h-[480px] sm:rounded-[32px] sm:px-12 lg:min-h-[540px] lg:px-16"
+            className="relative flex min-h-[460px] flex-col justify-center overflow-hidden rounded-[28px] border border-white/12 bg-[#141412] px-6 py-16 sm:min-h-[540px] sm:rounded-[32px] sm:px-12 lg:aspect-[1600/830] lg:min-h-[620px] lg:px-[5.5%] lg:py-16"
           >
-            {/* Bottom-Right Massive Eclipse Corona + Planetary Quarter-Dome (Exact Figma Banner) */}
+            {/*
+              Exact 1:1 Figma Proportional Eclipse Group:
+              Card uses lg:aspect-[1600/830], so w-[70%] aspect-[1121/704] simultaneously spans
+              70% of card width (reaching under "What's Next." & "Into A") AND ~84% of card height
+              (keeping the top ~16% pure #141412 pitch black on every monitor size).
+            */}
             <motion.div
               aria-hidden="true"
               style={{ y: orbRiseY }}
-              className="pointer-events-none absolute inset-0 will-change-transform"
+              className="pointer-events-none absolute bottom-0 right-0 aspect-[1121/704] w-[96%] select-none will-change-transform sm:w-[80%] lg:w-[70%]"
             >
-              {/* Bright white-blue atmospheric eclipse halo (pure radial-gradient = 0 GPU blur lag on mobile) */}
+              {/* Layer 1: Moody Deep Sapphire outer eclipse wash (1121x704 = 100%) */}
               <motion.div
-                animate={{ opacity: [0.82, 1, 0.82] }}
+                animate={{ opacity: [0.48, 0.56, 0.48] }}
+                transition={{
+                  duration: 7.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute bottom-0 right-0 w-full"
+              >
+                <Image
+                  src="/images/cta/cta-glow-blue.png"
+                  alt=""
+                  width={1121}
+                  height={704}
+                  sizes="(max-width: 768px) 96vw, 70vw"
+                  className="h-auto w-full object-contain object-right-bottom brightness-[0.82] saturate-[0.88]"
+                />
+              </motion.div>
+
+              {/* Layer 2: Muted Steel-Sky mid atmospheric halo (1021 / 1121 = 91.08%) */}
+              <div className="absolute bottom-0 right-0 w-[91.08%] opacity-35">
+                <Image
+                  src="/images/cta/cta-glow-sky.png"
+                  alt=""
+                  width={1021}
+                  height={528}
+                  sizes="(max-width: 768px) 88vw, 64vw"
+                  className="h-auto w-full object-contain object-right-bottom saturate-[0.75]"
+                />
+              </div>
+
+              {/* Layer 3: Soft Smoky Silver-White rim corona (854 / 1121 = 76.18%) */}
+              <motion.div
+                animate={{ opacity: [0.44, 0.52, 0.44] }}
                 transition={{
                   duration: 6.5,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -bottom-32 -right-24 h-[540px] w-[640px] rounded-full bg-[radial-gradient(ellipse_at_55%_45%,rgba(255,255,255,0.52)_0%,rgba(147,197,253,0.36)_24%,rgba(22,119,255,0.44)_44%,rgba(22,119,255,0.12)_64%,transparent_76%)] sm:-bottom-28 sm:-right-16 sm:h-[660px] sm:w-[860px] lg:-bottom-32 lg:-right-10 lg:h-[760px] lg:w-[1040px]"
-              />
+                className="absolute bottom-0 right-0 w-[76.18%]"
+              >
+                <Image
+                  src="/images/cta/cta-glow-white.png"
+                  alt=""
+                  width={854}
+                  height={625}
+                  sizes="(max-width: 768px) 74vw, 54vw"
+                  className="h-auto w-full object-contain object-right-bottom brightness-[0.88]"
+                />
+              </motion.div>
 
-              {/* Massive Electric Blue Planetary Dome rising from bottom-right */}
-              <div className="absolute -bottom-[390px] -right-[240px] h-[560px] w-[560px] overflow-hidden rounded-full border border-sky-200/40 bg-[radial-gradient(ellipse_at_45%_18%,#3b93ff_0%,#1677ff_24%,#0e49b5_52%,#0a1e47_78%,#141412_100%)] shadow-[0_-14px_60px_rgba(22,119,255,0.55),inset_0_8px_32px_rgba(255,255,255,0.35)] sm:-bottom-[520px] sm:-right-[260px] sm:h-[760px] sm:w-[760px] lg:-bottom-[660px] lg:-right-[260px] lg:h-[960px] lg:w-[960px]">
-                {/* Slow rotating planetary texture */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{
-                    duration: 64,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="absolute inset-0 opacity-25 will-change-transform"
-                  style={{
-                    backgroundImage:
-                      "repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.09) 0px, rgba(255,255,255,0.09) 1px, transparent 1px, transparent 32px)",
-                  }}
+              {/* Layer 4: 100% Opaque Moody Royal-Blue Quarter-Planet Dome (921 / 1121 = 82.16%) */}
+              <div className="absolute bottom-0 right-0 w-[82.16%]">
+                <Image
+                  src="/images/cta/cta-planet-dome.png"
+                  alt=""
+                  width={921}
+                  height={410}
+                  sizes="(max-width: 768px) 80vw, 58vw"
+                  className="h-auto w-full object-contain object-right-bottom brightness-[0.68] contrast-[1.04] saturate-[0.92]"
                 />
               </div>
 
               {/* Crisp Codex SVG Watermark in Bottom-Right of the Planet Dome */}
-              <div className="absolute bottom-7 right-7 sm:bottom-10 sm:right-12 lg:bottom-12 lg:right-16">
+              <div className="absolute bottom-[13%] right-[7.5%]">
                 <Image
                   src="/images/brand/codex-white.svg"
                   alt=""
                   width={274}
                   height={83}
                   unoptimized
-                  className="h-auto w-36 opacity-25 select-none sm:w-48 lg:w-60"
+                  className="h-auto w-32 opacity-[0.18] select-none sm:w-44 lg:w-[17vw] lg:max-w-[290px]"
                 />
               </div>
             </motion.div>
 
-            {/* Foreground Copy & CTAs */}
-            <div className="relative z-10 max-w-4xl">
-              <h2 className="text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-[82px]">
+            {/* Seamless full-card bottom ambient vignette (fades to 0% transparent inward — zero box edges!) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-[5] bg-[radial-gradient(ellipse_60%_42%_at_78%_105%,rgba(16,17,22,0.72)_0%,rgba(16,17,22,0.32)_52%,transparent_88%)]"
+            />
+
+            {/* Foreground Copy & CTAs — scaled fluidly to card width so right side overlaps eclipse 1:1 with Figma */}
+            <div className="relative z-10 max-w-none">
+              <h2 className="text-4xl font-bold leading-[1.06] tracking-normal text-white sm:text-5xl md:text-6xl lg:whitespace-nowrap lg:text-[clamp(3.5rem,5.15vw,6.5rem)]">
                 Let&apos;s Build What&apos;s Next.
               </h2>
-              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/80 sm:text-lg lg:text-xl">
-                Every great idea has the potential to become something
-                extraordinary. Let&apos;s turn yours into a digital experience
-                that makes an impact.
+              <p className="mt-5 max-w-3xl text-[15px] font-normal leading-[1.52] text-white/90 sm:text-lg lg:mt-6 lg:max-w-none lg:text-[clamp(1.05rem,1.42vw,1.65rem)]">
+                Every Great Idea Has The Potential To Become Something
+                Extraordinary. Let&apos;s Turn Yours Into A{" "}
+                <br className="hidden lg:inline" />
+                Digital Experience That Makes An Impact.
               </p>
 
-              <div className="mt-10 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4 lg:mt-14">
                 <PillButton
                   href="/contact"
                   variant="white"
                   size="md"
-                  className="w-full sm:w-auto"
+                  className="w-full sm:w-auto [&_a]:lg:py-2.5 [&_a]:lg:pl-7 [&_a]:lg:pr-2.5 [&_a]:lg:text-base [&_a>span:last-child]:lg:h-9 [&_a>span:last-child]:lg:w-9"
                 >
                   Start Your Project
                 </PillButton>
@@ -100,7 +147,7 @@ export function CtaSection() {
                   href="/services"
                   variant="outline-dark"
                   size="md"
-                  className="w-full sm:w-auto"
+                  className="w-full sm:w-auto [&_a]:border-white/45 [&_a]:lg:px-8 [&_a]:lg:py-3.5 [&_a]:lg:text-base"
                 >
                   Talk to Our Team
                 </PillButton>

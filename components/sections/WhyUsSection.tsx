@@ -96,7 +96,7 @@ export function WhyUsSection() {
       <Container className="relative z-10">
         {/* Massive full-width WHY CODEXUNIVERSE heading */}
         <FadeUp className="text-center">
-          <h2 className="text-[28px] font-bold uppercase leading-[1.02] tracking-tight sm:text-5xl md:text-7xl lg:text-[86px] xl:text-[106px]">
+          <h2 className="text-[24px] font-bold uppercase leading-[1.05] tracking-tight min-[400px]:text-[28px] sm:text-5xl md:text-7xl lg:text-[86px] xl:text-[106px]">
             <span className="text-outline-dark">WHY </span>
             <span className="text-brand-white">CODEXUNIVERSE</span>
           </h2>
@@ -109,15 +109,15 @@ export function WhyUsSection() {
           </p>
         </FadeUp>
 
-        <div className="mt-16 grid items-start gap-12 lg:mt-20 lg:grid-cols-12 lg:items-center">
+        <div className="mt-14 grid items-start gap-12 text-center lg:mt-20 lg:grid-cols-12 lg:items-center lg:text-left">
           {/* Left Copy + Blue CTA */}
-          <FadeUp delay={0.08} className="lg:col-span-5">
-            <p className="max-w-md text-[15px] leading-relaxed text-white/75 sm:text-base lg:text-lg">
+          <FadeUp delay={0.08} className="flex flex-col items-center lg:col-span-5 lg:items-start">
+            <p className="mx-auto max-w-md text-[15px] leading-relaxed text-white/75 sm:text-base lg:mx-0 lg:text-lg">
               At CodexUniverse, we combine thoughtful design and modern
               technology to turn ideas into practical digital solutions that
               help businesses grow.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex justify-center lg:justify-start">
               <PillButton href="/contact" variant="blue">
                 Let&apos;s Talk About Your Project
               </PillButton>
@@ -127,7 +127,11 @@ export function WhyUsSection() {
           {/* Right 3 Clean Borderless Pillars floating over the sweeping blue arc */}
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7 lg:gap-10">
             {SITE_CONFIG.pillars.map((pillar, index) => (
-              <FadeUp key={pillar.number} delay={0.1 + index * 0.08}>
+              <FadeUp
+                key={pillar.number}
+                delay={0.1 + index * 0.08}
+                className="flex flex-col items-center lg:items-start"
+              >
                 <span className="block text-4xl font-bold tracking-tight text-white sm:text-5xl">
                   {pillar.number}
                 </span>

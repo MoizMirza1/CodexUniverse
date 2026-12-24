@@ -133,13 +133,20 @@ export function ProjectsSection() {
                   alt={activeProject.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 57vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-black/20 to-brand-black/95" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-brand-black/35 to-brand-black/95" />
+
+                <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-brand-black/75 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+                  {activeProject.badge}
+                </span>
 
                 <a
-                  href="/projects"
-                  aria-label={`View ${activeProject.title}`}
+                  href={activeProject.liveUrl || "/projects"}
+                  target={activeProject.liveUrl ? "_blank" : undefined}
+                  rel={activeProject.liveUrl ? "noopener noreferrer" : undefined}
+                  aria-label={`Open ${activeProject.title}`}
+                  title={activeProject.liveUrl ? `Open ${activeProject.title} live demo` : `View ${activeProject.title}`}
                   className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-black shadow-xl transition-transform duration-300 hover:scale-105 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 >
                   <ArrowUpRight className="h-5 w-5" />
@@ -149,7 +156,7 @@ export function ProjectsSection() {
                   <h3 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                     {activeProject.title}
                   </h3>
-                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
                     {activeProject.description}
                   </p>
                 </div>
@@ -170,7 +177,7 @@ export function ProjectsSection() {
                   alt={`${activeProject.title} secondary showcase`}
                   fill
                   sizes="(max-width: 1024px) 1vw, 42vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-brand-black/85" />
               </motion.button>
@@ -190,7 +197,7 @@ export function ProjectsSection() {
                   alt={`${activeProject.title} third preview`}
                   fill
                   sizes="(max-width: 1024px) 1vw, 30vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-black/20 to-brand-black/90" />
               </motion.button>

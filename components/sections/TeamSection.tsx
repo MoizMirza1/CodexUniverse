@@ -33,13 +33,14 @@ export function TeamSection() {
     const container = mobileSliderRef.current;
     if (!container) return;
     const child = container.children[index] as HTMLElement | undefined;
-    if (child) {
-      child.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
+    if (!child) return;
+
+    const targetLeft =
+      child.offsetLeft - (container.clientWidth - child.offsetWidth) / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
   };
 
   const goToMember = (nextIndex: number, dir: 1 | -1) => {
@@ -160,7 +161,7 @@ export function TeamSection() {
               </div>
 
               {/* ZONE 2 (Center-Left, 4 cols on lg): Tall Touch-Swipeable Featured Portrait */}
-              <div className="lg:col-span-4">
+              <div className="min-w-0 lg:col-span-4">
                 <div
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
@@ -190,7 +191,7 @@ export function TeamSection() {
               </div>
 
               {/* ZONE 3 (Right, 6 cols on lg): Bio + CTA + Arrows on Top, Thumbnails on Bottom */}
-              <div className="flex flex-col justify-between gap-7 lg:col-span-6 lg:gap-8 lg:pt-4">
+              <div className="flex min-w-0 flex-col justify-between gap-7 lg:col-span-6 lg:gap-8 lg:pt-4">
                 <div className="space-y-6">
                   <AnimatePresence mode="wait">
                     <motion.div
